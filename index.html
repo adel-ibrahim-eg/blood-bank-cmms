@@ -6,10 +6,10 @@
   <title>برنامج ادارة الاجهزة الطبية — سجل أجهزة المركز الإقليمي لخدمات نقل الدم بالإسكندرية</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
-  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/gh/davidshimjs/qrcodejs/qrcode.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js"></script>
+  <script defer src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/gh/davidshimjs/qrcodejs/qrcode.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap');
@@ -60,7 +60,47 @@
     ::-webkit-scrollbar { width: 7px; height: 7px; }
     ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
     ::-webkit-scrollbar-track { background: transparent; }
+
+    /* ===== v23: تبسيط الشاشة للموبايل ===== */
+    @media (max-width: 640px) {
+      header .max-w-\[1440px\] { padding: 8px 10px; gap: 6px; }
+      header h1 { font-size: 15px !important; line-height: 1.25; }
+      header p { font-size: 9px !important; }
+      #btn-sheet-map { display: none; }
+      header div.flex.flex-wrap.items-center.gap-2 { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 2px; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+      header div.flex.flex-wrap.items-center.gap-2::-webkit-scrollbar { display: none; }
+      header button, header a { flex: 0 0 auto; min-height: 40px; }
+      .nav-tab { min-height: 42px; font-size: 13px; }
+      #dev-filters.open { display: grid !important; }
+      #hdr-actions { flex-wrap: nowrap !important; overflow-x: auto; -webkit-overflow-scrolling: touch; padding-bottom: 2px; }
+      #hdr-actions > * { flex: 0 0 auto; }
+      #tab-devices table thead { display: none; }
+      #tab-devices table, #tab-devices table tbody { display: block; width: 100%; }
+      #tab-devices table tr { display: block; background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 10px 12px; margin-bottom: 10px; }
+      #tab-devices table td { display: flex; justify-content: space-between; align-items: center; gap: 10px; border: 0; padding: 3px 0; white-space: normal !important; overflow-wrap: anywhere; font-size: 12px; }
+      #tab-devices table td:nth-child(4), #tab-devices table td:nth-child(6), #tab-devices table td:nth-child(7),
+      #tab-devices table td:nth-child(8), #tab-devices table td:nth-child(9), #tab-devices table td:nth-child(10),
+      #tab-devices table td:nth-child(11), #tab-devices table td:nth-child(12), #tab-devices table td:nth-child(13),
+      #tab-devices table td:nth-child(14), #tab-devices table td:nth-child(15) { display: none; }
+      #tab-devices table td:nth-child(n+17) { display: none; }
+      #tab-devices table td:nth-child(1) { order: 9; border-top: 1px solid #eef2f7; margin-top: 8px; padding-top: 8px; flex-wrap: wrap; justify-content: flex-end; }
+      #tab-devices table td:nth-child(2) { order: 0; font-weight: 800; font-size: 13px; color: #0f172a; }
+      #tab-devices table td:nth-child(2)::before { content: 'الكود'; color: #64748b; font-weight: 700; font-size: 11px; }
+      #tab-devices table td:nth-child(3) { order: 1; }
+      #tab-devices table td:nth-child(3)::before { content: 'القسم'; color: #64748b; font-weight: 700; font-size: 11px; }
+      #tab-devices table td:nth-child(5) { order: 2; }
+      #tab-devices table td:nth-child(5)::before { content: 'النوع'; color: #64748b; font-weight: 700; font-size: 11px; }
+      #tab-devices table td:nth-child(16) { order: 3; }
+      #tab-devices table td:nth-child(16)::before { content: 'الحالة'; color: #64748b; font-weight: 700; font-size: 11px; }
+      #tab-devices table td button { min-height: 36px; padding-left: 8px; padding-right: 8px; font-size: 11px; white-space: nowrap; }
+      .tab-panel { padding-left: 2px; padding-right: 2px; }
+      button, select, input { min-height: 40px; }
+      .assistant-chip { min-height: 36px; }
+      #assistant-log { max-height: 60vh; }
+    }
   </style>
+
+  
 </head>
 <body class="min-h-screen flex flex-col">
 
@@ -157,7 +197,8 @@
       </div>
 
       <!-- Actions -->
-      <div class="flex flex-wrap items-center gap-2">
+      <div id="hdr-actions" class="flex flex-wrap items-center gap-2">
+        <button id="alert-bell" type="button" class="hidden relative inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-bold border bg-emerald-50 text-emerald-700 border-emerald-200"></button>
         <span id="cloud-status" class="inline-flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-bold bg-slate-100 text-slate-600 border border-slate-200">غير متصل</span>
         <button id="btn-sheet-map" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold bg-violet-50 text-violet-700 border border-violet-200 hover:bg-violet-100 transition">
           <i data-lucide="git-branch" class="w-4 h-4"></i>
@@ -239,6 +280,7 @@
           <i data-lucide="sparkles" class="w-4 h-4"></i>
           مساعد البيانات
         </button>
+        <button data-tab="admin" id="nav-admin-tab" class="hidden nav-tab inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-sm font-semibold text-slate-600 hover:bg-slate-100 transition"><i data-lucide="shield-check" class="w-4 h-4"></i> الإدارة والتقارير</button>
         <button data-tab="guide" class="nav-tab inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-sm font-semibold text-slate-600 hover:bg-slate-100 transition">
           <i data-lucide="info" class="w-4 h-4"></i>
           دليل الاستخدام
@@ -251,7 +293,7 @@
   <main class="max-w-[1440px] w-full mx-auto px-4 py-5 flex-1 no-print">
 
     <!-- Notice Banner -->
-    <div id="sample-banner" class="mb-4 bg-indigo-50 border border-indigo-200 text-indigo-950 rounded-xl px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+    <div id="sample-banner" style="display:none" class="mb-4 bg-indigo-50 border border-indigo-200 text-indigo-950 rounded-xl px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
       <div class="flex items-center gap-2">
         <i data-lucide="sparkles" class="w-4 h-4 text-indigo-600 shrink-0"></i>
         <span>نسخة عامة <strong>فارغة تماماً بدون أي بيانات</strong> — أي شخص يفتح الرابط يستخدم نسخته الخاصة وتُحفظ بياناته على جهازه فقط، مع دعم استيراد وتصدير Excel ونسخ احتياطي JSON.</span>
@@ -321,7 +363,11 @@
         </div>
 
         <!-- Comprehensive Filters for Every Classification -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-2.5 pt-2 border-t border-slate-100">
+        <button id="btn-toggle-filters" type="button" class="sm:hidden w-full inline-flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl bg-slate-100 text-slate-800 text-xs font-bold">
+          <span class="inline-flex items-center gap-1.5"><i data-lucide="filter" class="w-4 h-4"></i> فلاتر <span id="filters-count" class="hidden px-1.5 py-0.5 rounded-full bg-teal-700 text-white text-[10px]">0</span></span>
+          <span id="filters-caret">إظهار</span>
+        </button>
+        <div id="dev-filters" class="hidden sm:grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-2.5 pt-2 border-t border-slate-100">
           <div class="sm:col-span-2 lg:col-span-2 relative">
             <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute right-3 top-2.5"></i>
             <input id="filter-search" type="text" placeholder="بحث شامل (الاسم، الكود، الموديل، السيريال، الوكيل...)" class="w-full pr-9 pl-3 py-2 text-xs border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-teal-500" />
@@ -1102,7 +1148,7 @@
         <div class="bg-white rounded-2xl border border-slate-200 p-3"><div class="text-[11px] text-slate-500 font-bold">أجهزة التبريد</div><div id="temp-kpi-devices" class="text-2xl font-extrabold text-slate-800">0</div></div>
         <div class="bg-white rounded-2xl border border-slate-200 p-3"><div class="text-[11px] text-slate-500 font-bold">قراءات النهارده</div><div id="temp-kpi-today" class="text-2xl font-extrabold text-teal-700">0</div></div>
         <div class="bg-white rounded-2xl border border-slate-200 p-3"><div class="text-[11px] text-slate-500 font-bold">خارج المدى</div><div id="temp-kpi-out" class="text-2xl font-extrabold text-rose-700">0</div></div>
-        <div class="bg-white rounded-2xl border border-slate-200 p-3"><div class="text-[11px] text-slate-500 font-bold">من غير قراءة النهارده</div><div id="temp-kpi-missing" class="text-2xl font-extrabold text-amber-600">0</div></div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-3"><div class="text-[11px] text-slate-500 font-bold">فترات ناقصة النهارده</div><div id="temp-kpi-missing" class="text-2xl font-extrabold text-amber-600">0</div></div>
       </div>
 
       <div class="bg-white rounded-2xl border border-slate-200 p-4">
@@ -1117,8 +1163,8 @@
             <input id="temp-date" type="date" required class="w-full px-2.5 py-2 text-xs border border-slate-300 rounded-xl outline-none focus:ring-2 focus:ring-teal-500" />
           </div>
           <div>
-            <label class="block text-[11px] font-bold text-slate-700 mb-1">الفترة</label>
-            <select id="temp-shift" class="w-full px-2.5 py-2 text-xs border border-slate-300 rounded-xl bg-white outline-none focus:ring-2 focus:ring-teal-500"><option value="ص">صباحاً</option><option value="م">مساءً</option></select>
+            <label class="block text-[11px] font-bold text-slate-700 mb-1">الفترة (٣ قراءات)</label>
+            <select id="temp-shift" class="w-full px-2.5 py-2 text-xs border border-slate-300 rounded-xl bg-white outline-none focus:ring-2 focus:ring-teal-500"><option value="11:00">11:00 ص</option><option value="15:00">3:00 ع</option><option value="19:00">7:00 م</option></select>
           </div>
           <div>
             <label class="block text-[11px] font-bold text-slate-700 mb-1">الدرجة °م</label>
@@ -1130,7 +1176,7 @@
           </div>
           <div class="sm:col-span-2 lg:col-span-6">
             <button type="submit" class="px-4 py-2 bg-teal-700 text-white text-xs font-extrabold rounded-xl">تسجيل القراءة</button>
-            <span id="temp-range-hint" class="text-[11px] text-slate-500 mr-2"></span>
+            <span id="temp-range-hint" class="text-[11px] text-slate-500 mr-2"></span><span class="inline-flex flex-wrap items-center gap-1 mr-3 text-[11px] text-slate-600">مواعيد القراءة:<input id="temp-slot-1" type="time" class="px-1.5 py-1 border border-slate-300 rounded-lg text-[11px]" /><input id="temp-slot-2" type="time" class="px-1.5 py-1 border border-slate-300 rounded-lg text-[11px]" /><input id="temp-slot-3" type="time" class="px-1.5 py-1 border border-slate-300 rounded-lg text-[11px]" /><button type="button" id="btn-save-slot-times" class="px-2 py-1 rounded-lg bg-slate-800 text-white font-bold">حفظ المواعيد</button></span>
           </div>
         </form>
       </div>
@@ -1138,7 +1184,7 @@
       <div class="bg-white rounded-2xl border border-slate-200 p-4">
         <h2 class="text-base font-extrabold text-slate-800 mb-2 border-b border-slate-100 pb-2">حالة كل جهاز</h2>
         <div class="overflow-x-auto"><table class="w-full text-xs text-right"><thead class="bg-slate-100 text-slate-700"><tr>
-          <th class="px-3 py-2">الجهاز</th><th class="px-3 py-2">القسم</th><th class="px-3 py-2">المدى المسموح</th><th class="px-3 py-2">آخر قراءة</th><th class="px-3 py-2">الدرجة</th><th class="px-3 py-2">الحالة</th>
+          <th class="px-3 py-2">الجهاز</th><th class="px-3 py-2">القسم</th><th class="px-3 py-2">المدى المسموح</th><th class="px-3 py-2">آخر قراءة</th><th class="px-3 py-2">الدرجة</th><th class="px-3 py-2">فترات اليوم</th><th class="px-3 py-2">الحالة</th>
         </tr></thead><tbody id="temp-status-body"></tbody></table></div>
       </div>
 
@@ -1150,6 +1196,41 @@
       </div>
     </section>
 
+    <section id="tab-admin" class="tab-panel hidden space-y-4">
+      <div class="bg-white rounded-2xl border border-slate-200 p-4">
+        <div class="flex items-center justify-between gap-2 mb-2 flex-wrap">
+          <h2 class="text-sm font-extrabold text-slate-900">التنبيهات</h2>
+          <button id="v23-refresh-audit" type="button" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 border border-slate-200">تحديث السجل</button>
+        </div>
+        <div id="v23-alerts-body"></div>
+      </div>
+      <div class="bg-white rounded-2xl border border-slate-200 p-4">
+        <h2 class="text-sm font-extrabold text-slate-900 mb-2">التقارير الجاهزة للطباعة</h2>
+        <div class="flex flex-wrap gap-2">
+          <button id="v23-report-maint" type="button" class="px-3 py-2 rounded-xl text-xs font-bold bg-teal-700 text-white">تقرير الصيانة الشهري</button>
+          <button id="v23-report-cal" type="button" class="px-3 py-2 rounded-xl text-xs font-bold bg-teal-700 text-white">سجل المعايرة لكل جهاز</button>
+          <button id="v23-report-status" type="button" class="px-3 py-2 rounded-xl text-xs font-bold bg-teal-700 text-white">ملخص حالة الأجهزة</button>
+        </div>
+      </div>
+      <div class="bg-white rounded-2xl border border-slate-200 p-4">
+        <h2 class="text-sm font-extrabold text-slate-900 mb-2">سجل العمليات</h2>
+        <div class="flex flex-wrap gap-2 mb-2">
+          <select id="v23-audit-action" class="px-2.5 py-2 text-xs border border-slate-300 rounded-xl bg-white">
+            <option value="">كل العمليات</option>
+            <option value="device_save">حفظ جهاز</option>
+            <option value="device_delete">حذف جهاز</option>
+            <option value="temp_reading">قراءة حرارة</option>
+            <option value="work_order">أمر شغل</option>
+            <option value="training">سجل تدريب</option>
+            <option value="file_upload">رفع ملف</option>
+          </select>
+          <select id="v23-audit-dept" class="px-2.5 py-2 text-xs border border-slate-300 rounded-xl bg-white">
+            <option value="">كل الأقسام</option>
+          </select>
+        </div>
+        <div id="v23-audit-body"></div>
+      </div>
+    </section>
     <section id="tab-assistant" class="tab-panel hidden space-y-4">
       <div class="bg-white rounded-2xl border border-slate-200 p-4">
         <div class="flex items-center gap-2 mb-3 border-b border-slate-100 pb-3">
@@ -1774,27 +1855,35 @@ INVENTORY_SEED.forEach(function (d) {
     }
 
     async function getDeviceFiles(deviceId) {
+      const empty = { deviceId: deviceId, slots: {}, extraPhotos: [], extraDocs: [] };
+      const client = window.CMMS_CLOUD && window.CMMS_CLOUD.client();
+      if (!client) return empty;
       try {
-        const db = await openFilesDB();
-        return await new Promise((resolve) => {
-          const tx = db.transaction(IDB_STORE, 'readonly');
-          const req = tx.objectStore(IDB_STORE).get(deviceId);
-          req.onsuccess = () => resolve(req.result || { deviceId, slots: {}, extraPhotos: [], extraDocs: [] });
-          req.onerror = () => resolve({ deviceId, slots: {}, extraPhotos: [], extraDocs: [] });
-        });
-      } catch (e) {
-        return { deviceId, slots: {}, extraPhotos: [], extraDocs: [] };
-      }
+        const res = await client.from('device_files').select('slot,path,file_name,mime').eq('device_id', deviceId);
+        if (res.error) return empty;
+        for (const row of (res.data || [])) {
+          const dl = await client.storage.from('device-files').download(row.path);
+          if (dl.error) continue;
+          const dataUrl = await blobToDataUrl(dl.data);
+          if (row.slot === 'extraPhoto' || row.slot.indexOf('extraPhoto-') === 0) empty.extraPhotos.push(dataUrl);
+          else if (row.slot === 'extraDoc' || row.slot.indexOf('extraDoc-') === 0) empty.extraDocs.push({ name: row.file_name || 'مستند', dataUrl: dataUrl });
+          else empty.slots[row.slot] = { dataUrl: dataUrl, name: row.file_name || row.slot, date: '' };
+        }
+      } catch (e) { console.error('files load', e); }
+      return empty;
     }
 
     async function saveDeviceFiles(record) {
-      const db = await openFilesDB();
-      return await new Promise((resolve, reject) => {
-        const tx = db.transaction(IDB_STORE, 'readwrite');
-        tx.objectStore(IDB_STORE).put(record);
-        tx.oncomplete = () => resolve();
-        tx.onerror = () => reject(tx.error);
-      });
+      if (!record || !record.deviceId) return;
+      try {
+        const slots = record.slots || {};
+        for (const k of Object.keys(slots)) { const v = slots[k]; if (v) await cloudUploadSlot(record.deviceId, k, (v && v.dataUrl) ? v.dataUrl : v, (v && v.name) || undefined); }
+        for (let i = 0; i < (record.extraPhotos || []).length; i++) await cloudUploadSlot(record.deviceId, 'extraPhoto-' + i, record.extraPhotos[i]);
+        for (let i = 0; i < (record.extraDocs || []).length; i++) {
+          const doc = record.extraDocs[i];
+          await cloudUploadSlot(record.deviceId, 'extraDoc-' + i, doc.dataUrl || doc.url || doc, doc.name);
+        }
+      } catch (e) { console.error('files save', e); showToast('تعذر حفظ الملفات على السحابة', 'error'); }
     }
 
     function fileToDataURL(file) {
@@ -1889,12 +1978,7 @@ INVENTORY_SEED.forEach(function (d) {
 </body>
 </html>`;
       const blob = new Blob(['\uFEFF', wordDoc], { type: 'application/msword;charset=utf-8' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `${safeName}.doc`;
-      a.click();
-      URL.revokeObjectURL(url);
+      downloadBlob(blob, `${safeName}.doc`);
       showToast('تم تصدير النموذج بصيغة Word (.doc) بنجاح');
     }
 
@@ -2031,7 +2115,7 @@ INVENTORY_SEED.forEach(function (d) {
           return { id: item.id, dept: item.dept || '', data: JSON.parse(JSON.stringify(item)) };
         }
         if (name === 'tempLogs') {
-          if (!item._cid) item._cid = item.deviceId + '::' + item.ts;
+          if (!item._cid) item._cid = item.deviceId + '::' + (item.date || '') + '::' + (tempRowSlot(item) || item.shift || '') + '::' + item.ts;
           return { id: item._cid, dept: deptOfDevice(item.deviceId), device_id: item.deviceId || null, data: JSON.parse(JSON.stringify(item)) };
         }
         return null;
@@ -2056,6 +2140,7 @@ INVENTORY_SEED.forEach(function (d) {
         prev[name] = map;
         loaded[name] = true;
         if (name === 'devices') {
+          try { localStorage.setItem('cmms_cache_v24', JSON.stringify({ devices: rows, lists: state.lists, at: Date.now() })); } catch (e) {}
           state.devices = items.slice().sort(function (a, b) {
             const oa = typeof a.__ord === 'number' ? a.__ord : 0;
             const ob = typeof b.__ord === 'number' ? b.__ord : 0;
@@ -2136,6 +2221,7 @@ INVENTORY_SEED.forEach(function (d) {
           if (res.error) throw res.error;
         }
         prev[name] = next;
+        try { if (window.__auditPush) window.__auditPush(name, upserts, deletes); } catch (e) {}
       }
 
       async function pushConfig() {
@@ -2195,6 +2281,20 @@ INVENTORY_SEED.forEach(function (d) {
         profile = p || null;
         if (!C.init()) { C.status('غير متصل بالسحابة', 'warn'); return; }
         C.status('جارٍ المزامنة...', 'warn');
+        // رسم فوري من آخر نسخة محفوظة على الجهاز، ثم المطابقة مع السحابة
+        try {
+          const raw = localStorage.getItem('cmms_cache_v24');
+          if (raw) {
+            const cache = JSON.parse(raw);
+            let rows = cache.devices || [];
+            if (window.__scopeDept) rows = rows.filter(function (r) { return r.dept === window.__scopeDept; });
+            if (rows.length) {
+              applyRows('devices', rows);
+              if (cache.lists) state.lists = cache.lists;
+              try { renderAll(); } catch (e) {}
+            }
+          }
+        } catch (e) {}
         await Promise.all(Object.keys(TABLES).map(function (n) { return reload(n, false); }));
         await reloadConfig();
         try { renderAll(); } catch (e) {}
@@ -2365,6 +2465,7 @@ INVENTORY_SEED.forEach(function (d) {
       if (tab === 'dashboard') renderDashboard();
       if (tab === 'device-form') checkSerialLive();
       if (tab === 'assistant') initAssistant();
+      if (tab === 'admin') v23RenderAdmin();
       if (tab === 'temp') renderTemp();
       if (window.lucide) lucide.createIcons();
     }
@@ -2606,14 +2707,19 @@ INVENTORY_SEED.forEach(function (d) {
     }
 
     async function exportInventoryXLSX() {
-      const cols = getSelectedInvCols();
-      if (!cols.length) { showToast('اختر عموداً واحداً على الأقل للتصدير', 'error'); return; }
+      let cols = getSelectedInvCols();
+      if (!cols.length) {
+        cols = (typeof INV_COLUMNS !== 'undefined' ? INV_COLUMNS : []).filter(function (c) { return c.defaultOn; });
+        if (!cols.length) cols = (typeof INV_COLUMNS !== 'undefined' ? INV_COLUMNS.slice() : []);
+        showToast('مفيش أعمدة متحددة — هيتم التصدير بالأعمدة الافتراضية (' + cols.length + ')', 'info');
+      }
+      if (!cols.length) { showToast('تعذر تحديد أعمدة التصدير', 'error'); return; }
       const list = getFilteredDevicesList();
       const fileName = `حصر_الأجهزة_الطبية_${todayYmd()}.xlsx`;
 
       if (typeof ExcelJS === 'undefined') {
-        showToast('تعذر تحميل محرك تنسيق الإكسل (ExcelJS) — تأكد من الإنترنت وأعد تحديث الصفحة', 'error');
-        return;
+        const okLib = await ensureExportLib('ExcelJS');
+        if (!okLib) { showToast('تعذر تحميل محرك تنسيق الإكسل (ExcelJS) — تأكد من الإنترنت وأعد المحاولة', 'error'); return; }
       }
 
       try {
@@ -2713,12 +2819,7 @@ INVENTORY_SEED.forEach(function (d) {
 
         const buffer = await wb.xlsx.writeBuffer();
         const blob = new Blob([buffer], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = fileName;
-        a.click();
-        URL.revokeObjectURL(url);
+        downloadBlob(blob, fileName);
         showToast(`تم تصدير ${list.length} جهاز (${totalCols} عمود) بتنسيق Tahoma مضبوط للطباعة A4 بالعرض`);
       } catch (err) {
         showToast('حدث خطأ أثناء تنسيق ملف الإكسل: ' + (err && err.message ? err.message : ''), 'error');
@@ -3271,12 +3372,7 @@ INVENTORY_SEED.forEach(function (d) {
 
       const buffer = await wb.xlsx.writeBuffer();
       const blob = new Blob([buffer], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `PPM_${currentPpmQuarter}_${currentPpmGroup || 'All'}.xlsx`;
-      a.click();
-      URL.revokeObjectURL(url);
+      downloadBlob(blob, `PPM_${currentPpmQuarter}_${currentPpmGroup || 'All'}.xlsx`);
       showToast('تم تصدير جدول الصيانة الوقائية (Excel A4 بالعرض) بنجاح');
     }
 
@@ -4617,6 +4713,7 @@ INVENTORY_SEED.forEach(function (d) {
       renderTraining();
       renderTemp();
       renderUpcoming();
+      try { v23RenderBell(); } catch (e) {}
       if (window.lucide) lucide.createIcons();
     }
 
@@ -4645,10 +4742,16 @@ INVENTORY_SEED.forEach(function (d) {
     document.getElementById('btn-confirm-no')?.addEventListener('click', () => { pendingDeleteFn = null; closeModal('modal-confirm'); showToast('تم إلغاء الإجراء', 'info'); });
     document.getElementById('btn-confirm-cancel')?.addEventListener('click', () => { pendingDeleteFn = null; });
 
+    let __filterTimer = null;
+    const __renderSoon = function () { clearTimeout(__filterTimer); __filterTimer = setTimeout(function () { renderDevices(); v24FilterCount(); }, 180); };
     ['filter-search', 'filter-dept', 'filter-name', 'filter-brand', 'filter-building', 'filter-country', 'filter-status', 'filter-critical', 'filter-role', 'filter-contract', 'filter-warranty', 'filter-cal', 'filter-ppm-group', 'filter-vendor', 'filter-ppm-owner'].forEach(id => {
       const el = document.getElementById(id);
-      if (el) { el.addEventListener('input', renderDevices); el.addEventListener('change', renderDevices); }
+      if (!el) return;
+      if (id === 'filter-search') el.addEventListener('input', __renderSoon);
+      else el.addEventListener('input', __renderSoon);
+      el.addEventListener('change', function () { renderDevices(); v24FilterCount(); });
     });
+    try { v24InitFilters(); } catch (e) {}
 
     document.getElementById('btn-reset-filters').addEventListener('click', () => {
       ['filter-search', 'filter-dept', 'filter-name', 'filter-brand', 'filter-building', 'filter-country', 'filter-status', 'filter-critical', 'filter-role', 'filter-contract', 'filter-warranty', 'filter-cal', 'filter-ppm-group', 'filter-vendor', 'filter-ppm-owner'].forEach(id => {
@@ -4779,7 +4882,7 @@ INVENTORY_SEED.forEach(function (d) {
       };
       r.readAsText(f); e.target.value = '';
     });
-    document.getElementById('btn-reset-demo').addEventListener('click', () => { askConfirm3('هل تريد تأكيد مسح جميع البيانات؟ بعد الضغط على «نعم»، سيتم حذف كل الأجهزة وأوامر الشغل وسجلات التدريب من العرض الحالي وتفريغ البرنامج تماماً.', () => { state = JSON.parse(JSON.stringify(DEFAULT_DATA)); saveState(); renderAll(); showToast('تم مسح البيانات', 'info'); }); });
+    (function(){ var rb=document.getElementById('btn-reset-demo'); if(rb) rb.addEventListener('click', function(){ showToast('البيانات بقت محفوظة على السيرفر — مفيش مسح من هنا', 'info'); }); })();
 
     document.getElementById('btn-print-file').addEventListener('click', async () => {
       const dev = state.devices.find(d => d.id === activeFileDeviceId);
@@ -5329,6 +5432,19 @@ INVENTORY_SEED.forEach(function (d) {
       if (dl) { if (window.__scopeDept) { dl.textContent = deptLabel(window.__scopeDept); dl.classList.remove('hidden'); } else dl.classList.add('hidden'); }
       try { renderAll(); } catch (e) {}
       try { if (window.CMMS_CLOUD) window.CMMS_CLOUD.start(u); } catch (e) { console.warn('cloud start', e); }
+      try { const sb = document.getElementById('sample-banner'); if (sb && window.CMMS_CLOUD && window.CMMS_CLOUD.available()) sb.style.display = 'none'; } catch (e) {}
+      try {
+        if (u && u.role === 'admin') {
+          const nt = document.getElementById('nav-admin-tab'); if (nt) nt.classList.remove('hidden');
+        }
+        v23Init();
+        v24InitFilters();
+        const dd = document.getElementById('v23-audit-dept');
+        if (dd && dd.options.length <= 1) {
+          const ds = (state.lists && state.lists.depts) || DEFAULT_LISTS.depts;
+          dd.innerHTML = '<option value="">كل الأقسام</option>' + ds.map(function (x) { return '<option value="' + escapeAttr(x) + '">' + escapeHtml(x) + '</option>'; }).join('');
+        }
+      } catch (e) { console.warn('v23 init', e); }
       if (window.lucide) lucide.createIcons();
     }
 
@@ -5506,6 +5622,292 @@ INVENTORY_SEED.forEach(function (d) {
       }).catch(function (e) { console.warn('session', e); lcShowLoginForm(); });
     }
 
+    /* ================= v23: الملفات على السحابة ================= */
+    const DEPT_SLUGS = { 'قسم التبرع': 'dept-1', 'قسم المشتقات': 'dept-2', 'قسم السيرولوجي': 'dept-3', 'قسم الصرف': 'dept-4', 'قسم الوحدة العلاجية': 'dept-5' };
+    const FILE_MAX_BYTES = 8 * 1024 * 1024;
+    function deptSlug(d) { return DEPT_SLUGS[d] || 'shared'; }
+    function blobToDataUrl(blob) {
+      return new Promise(function (res, rej) { const r = new FileReader(); r.onload = function () { res(r.result); }; r.onerror = rej; r.readAsDataURL(blob); });
+    }
+
+    // v27: أي جهاز بيتحوّل لاسم فولدر آمن — نفس القيمة تُخزَّن في device_files.path وتُستخدم في القراءة
+    function safePathSegment(s) {
+      return String(s == null ? '' : s)
+        .replace(/[\/\\?#%*:|"<>\s]+/g, '-')
+        .replace(/-+/g, '-')
+        .replace(/^-|-$/g, '') || 'device';
+    }
+
+    // v28: تحميل ملف للجهاز بشكل موثوق (الرابط يتلغي بعد ما التنزيل يبدأ، مش قبله)
+    function downloadBlob(blob, fileName) {
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = fileName;
+      a.rel = 'noopener';
+      a.style.display = 'none';
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(function () {
+        try { document.body.removeChild(a); } catch (e) {}
+        try { URL.revokeObjectURL(url); } catch (e) {}
+      }, 15000);
+    }
+
+    // v28: المكتبات الثقيلة بقت defer — التصدير بيحمّلها عند الطلب لو لسه مجاتش
+    async function ensureExportLib(name) {
+      if (typeof window[name] !== 'undefined') return true;
+      const urls = {
+        ExcelJS: 'https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js',
+        XLSX: 'https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js'
+      };
+      if (!urls[name]) return false;
+      try { showToast('جاري تحضير محرك ملفات الإكسل...', 'info'); } catch (e) {}
+      return await new Promise(function (resolve) {
+        const sc = document.createElement('script');
+        sc.src = urls[name];
+        sc.async = true;
+        sc.onload = function () { resolve(typeof window[name] !== 'undefined'); };
+        sc.onerror = function () { resolve(false); };
+        document.head.appendChild(sc);
+        setTimeout(function () { resolve(typeof window[name] !== 'undefined'); }, 15000);
+      });
+    }
+
+    async function cloudUploadSlot(deviceId, slot, dataUrl, fileName) {
+      if (!dataUrl || String(dataUrl).indexOf('data:') !== 0) return null;
+      const client = window.CMMS_CLOUD && window.CMMS_CLOUD.client();
+      if (!client) return null;
+      try {
+        const blob = await (await fetch(dataUrl)).blob();
+        if (blob.size > FILE_MAX_BYTES) { showToast('الملف أكبر من ٨ ميجا — اضغطه أو صغّره الأول', 'error'); return null; }
+        const dev = (state.devices || []).find(function (d) { return d.id === deviceId; });
+        const dept = dev ? (dev.dept || '') : '';
+        const slug = deptSlug(dept);
+        const ext = blob.type.indexOf('pdf') !== -1 ? 'pdf' : ((blob.type.split('/')[1] || 'bin').replace('jpeg', 'jpg'));
+        const path = slug + '/' + safePathSegment(deviceId) + '/' + slot + '.' + ext;
+        showToast('جاري رفع الملف...', 'info');
+        const up = await client.storage.from('device-files').upload(path, blob, { upsert: true, contentType: blob.type || 'application/octet-stream' });
+        if (up.error) { showToast('تعذر رفع الملف: ' + up.error.message, 'error'); return null; }
+        await client.from('device_files').upsert({
+          id: path, device_id: deviceId, slot: slot, dept: dept, dept_slug: slug, path: path,
+          file_name: fileName || (slot + '.' + ext), mime: blob.type || '', size: blob.size,
+          uploaded_by: (lcSession() || {}).name || ''
+        }, { onConflict: 'id' });
+        if (window.__audit) window.__audit('file_upload', deviceId, { slot: slot, file: fileName || slot, size: blob.size }, dept);
+        showToast('تم رفع الملف — متاح على كل الأجهزة');
+        return path;
+      } catch (e) { console.error('upload', e); showToast('تعذر رفع الملف', 'error'); return null; }
+    }
+
+    /* ================= v23: سجل العمليات ================= */
+    window.__audit = function (action, target, details, dept) {
+      try {
+        const client = window.CMMS_CLOUD && window.CMMS_CLOUD.client();
+        if (!client) return;
+        const sess = lcSession() || {};
+        client.from('audit_log').insert({
+          username: sess.user || sess.name || 'غير معروف',
+          action: action,
+          target: String(target || ''),
+          dept: dept || window.__scopeDept || '',
+          details: details || {}
+        }).then(function () {}).catch(function () {});
+      } catch (e) {}
+    };
+
+    window.__auditPush = function (name, upserts, deletes) {
+      if (!window.__audit) return;
+      try {
+        if (name === 'devices') {
+          upserts.forEach(function (row) {
+            const prevRow = null;
+            window.__audit('device_save', row.id, { name: row.name, status: (row.data || {}).status || '' }, row.dept);
+          });
+          deletes.forEach(function (id) { window.__audit('device_delete', id, {}, ''); });
+        } else if (name === 'tempLogs') {
+          upserts.forEach(function (row) { window.__audit('temp_reading', row.device_id || row.id, { temp: (row.data || {}).temp, shift: (row.data || {}).shift }, row.dept); });
+        } else if (name === 'workOrders') {
+          upserts.forEach(function (row) { window.__audit('work_order', row.id, { device: row.device_id, status: (row.data || {}).status }, row.dept); });
+        } else if (name === 'trainings') {
+          upserts.forEach(function (row) { window.__audit('training', row.id, { staff: (row.data || {}).staffName }, row.dept); });
+        }
+      } catch (e) {}
+    };
+
+    /* ================= v23: التنبيهات ================= */
+    function v23Alerts() {
+      const D = getScopedDevices();
+      const out = [];
+      const today = new Date(); today.setHours(0, 0, 0, 0);
+      const diff = function (v) { const t = new Date(v); if (isNaN(t)) return null; return Math.round((t.setHours(0, 0, 0, 0) - today.getTime()) / 86400000); };
+      D.forEach(function (d) {
+        const n = diff(d.calNext);
+        if (n !== null && n < 0) out.push({ kind: 'معايرة متأخرة', level: 'high', dev: d, when: d.calNext, note: 'متأخرة ' + Math.abs(n) + ' يوم' });
+        else if (n !== null && n <= 30) out.push({ kind: 'معايرة قريبة', level: 'mid', dev: d, when: d.calNext, note: 'باقي ' + n + ' يوم' });
+        if (d.critical && (normAr(d.status).indexOf('لا يعمل') !== -1 || normAr(d.status).indexOf('عاطل') !== -1)) {
+          out.push({ kind: 'جهاز حرج واقف', level: 'high', dev: d, when: '', note: d.status || '' });
+        }
+      });
+      normalizeTempSlots();
+      const tIso = todayISO();
+      const elapsedNow = tempSlotsElapsedToday();
+      (coldChainDevices() || []).forEach(function (d) {
+        const slotMap = tempSlotsForDay(d.id, tIso);
+        const miss = elapsedNow.filter(function (sl) { return !slotMap[sl]; });
+        if (miss.length) {
+          out.push({ kind: 'فترات حرارة ناقصة', level: miss.length >= 2 ? 'high' : 'mid', dev: d, when: tIso,
+            note: 'ناقص ' + miss.length + ' من ' + elapsedNow.length + ' — ' + miss.map(function (sl) { return tempSlotLabel(sl); }).join(' / ') });
+        }
+        const last = lastReadingFor(d.id);
+        if (!last) { out.push({ kind: 'مفيش قراءة حرارة', level: 'mid', dev: d, when: '', note: 'مفيش أي قراءة مسجلة' }); return; }
+        const r = tempRangeFor(d);
+        if (!tempInRange(Number(last.temp), r)) out.push({ kind: 'حرارة خارج المدى', level: 'high', dev: d, when: last.date + ' ' + last.shift, note: last.temp + ' (المدى ' + r.min + ' / ' + r.max + ')' });
+      });
+      return out;
+    }
+
+    function v23RenderBell() {
+      const el = document.getElementById('alert-bell');
+      if (!el) return;
+      const list = v23Alerts();
+      const high = list.filter(function (a) { return a.level === 'high'; }).length;
+      el.classList.remove('hidden');
+      el.innerHTML = '<i data-lucide="bell" class="w-4 h-4"></i><span class="text-[11px] font-extrabold">' + list.length + '</span>' +
+        (high ? '<span class="absolute -top-1 -right-1 bg-rose-600 text-white text-[9px] font-extrabold rounded-full w-4 h-4 flex items-center justify-center">' + high + '</span>' : '');
+      el.className = 'relative inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-bold border ' +
+        (high ? 'bg-rose-50 text-rose-700 border-rose-200' : list.length ? 'bg-amber-50 text-amber-800 border-amber-200' : 'bg-emerald-50 text-emerald-700 border-emerald-200');
+      if (window.lucide) lucide.createIcons();
+    }
+
+    /* ================= v23: شاشة الإدارة والتقارير ================= */
+    function v23RenderAdmin() {
+      const alertBox = document.getElementById('v23-alerts-body');
+      if (alertBox) {
+        const list = v23Alerts();
+        alertBox.innerHTML = list.length ? '<div class="space-y-1.5">' + list.slice(0, 60).map(function (a) {
+          return '<div class="flex items-center justify-between gap-2 rounded-xl border px-3 py-2 ' + (a.level === 'high' ? 'bg-rose-50 border-rose-200' : 'bg-amber-50 border-amber-200') + '">' +
+            '<div class="text-xs font-bold">' + escapeHtml(a.kind) + ' — ' + escapeHtml(a.dev.name || '') + ' <span class="text-slate-500 font-mono">' + escapeHtml(a.dev.id || '') + '</span></div>' +
+            '<div class="text-[11px] text-slate-600">' + escapeHtml(a.when || '') + ' ' + escapeHtml(a.note || '') + '</div></div>';
+        }).join('') + '</div>' : '<div class="text-sm text-slate-500">مفيش تنبيهات دلوقتي.</div>';
+      }
+      v23LoadAudit();
+    }
+
+    async function v23LoadAudit() {
+      const box = document.getElementById('v23-audit-body');
+      if (!box) return;
+      const client = window.CMMS_CLOUD && window.CMMS_CLOUD.client();
+      if (!client) return;
+      box.innerHTML = '<div class="text-xs text-slate-500">جاري التحميل...</div>';
+      const action = (document.getElementById('v23-audit-action') || {}).value || '';
+      const dept = (document.getElementById('v23-audit-dept') || {}).value || '';
+      let q = client.from('audit_log').select('ts,username,action,target,dept,details').order('ts', { ascending: false }).limit(200);
+      if (action) q = q.eq('action', action);
+      if (dept) q = q.eq('dept', dept);
+      const res = await q;
+      if (res.error) { box.innerHTML = '<div class="text-xs text-rose-700">تعذر تحميل السجل: ' + escapeHtml(res.error.message) + '</div>'; return; }
+      if (!res.data || !res.data.length) { box.innerHTML = '<div class="text-xs text-slate-500">مفيش عمليات مسجلة بالفلاتر دي.</div>'; return; }
+      box.innerHTML = '<div class="overflow-x-auto"><table class="w-full text-[11px] border-collapse"><thead class="bg-slate-100"><tr>' +
+        '<th class="px-2 py-1 text-right">الوقت</th><th class="px-2 py-1 text-right">المستخدم</th><th class="px-2 py-1 text-right">العملية</th><th class="px-2 py-1 text-right">الهدف</th><th class="px-2 py-1 text-right">القسم</th></tr></thead><tbody>' +
+        res.data.map(function (r) {
+          const t = new Date(r.ts);
+          const when = isNaN(t) ? '' : (t.toLocaleDateString('ar-EG') + ' ' + t.toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' }));
+          return '<tr class="border-t border-slate-100"><td class="px-2 py-1 whitespace-nowrap">' + escapeHtml(when) + '</td><td class="px-2 py-1">' + escapeHtml(r.username || '-') + '</td><td class="px-2 py-1 font-bold">' + escapeHtml(v23ActionLabel(r.action)) + '</td><td class="px-2 py-1 font-mono">' + escapeHtml(r.target || '-') + '</td><td class="px-2 py-1">' + escapeHtml(r.dept || '-') + '</td></tr>';
+        }).join('') + '</tbody></table></div>';
+    }
+    function v23ActionLabel(a) {
+      return ({ device_save: 'حفظ جهاز', device_delete: 'حذف جهاز', temp_reading: 'قراءة حرارة', work_order: 'أمر شغل', training: 'سجل تدريب', file_upload: 'رفع ملف' })[a] || a;
+    }
+
+    /* ================= v23: التقارير ================= */
+    function v23ReportMaintenance() {
+      const D = getScopedDevices();
+      const wo = state.workOrders || [];
+      const rows = D.filter(function (d) { return wo.some(function (w) { return w.deviceId === d.id; }) || d.lastPpm; }).map(function (d) {
+        const mine = wo.filter(function (w) { return w.deviceId === d.id; });
+        return '<tr><td>' + escapeHtml(d.name) + '</td><td>' + escapeHtml(d.id) + '</td><td>' + escapeHtml(d.dept) + '</td><td>' + escapeHtml(d.lastPpm || '-') + '</td><td>' + mine.length + '</td><td>' + mine.reduce(function (s, w) { return s + (Number(w.repairHrs) || 0); }, 0) + '</td></tr>';
+      }).join('');
+      const html = getUnifiedPrintHeaderHTML() +
+        '<h1 style="font-size:13px;font-weight:800;text-align:center;margin:4px 0;">تقرير الصيانة الشهري — ' + escapeHtml(new Date().toLocaleDateString('ar-EG', { month: 'long', year: 'numeric' })) + '</h1>' +
+        '<table style="width:100%;border-collapse:collapse;font-size:9px;"><thead><tr style="background:#e2e8f0">' +
+        '<th style="border:1px solid #000;padding:3px;">الجهاز</th><th style="border:1px solid #000;padding:3px;">الكود</th><th style="border:1px solid #000;padding:3px;">القسم</th><th style="border:1px solid #000;padding:3px;">آخر PPM</th><th style="border:1px solid #000;padding:3px;">عدد الأعطال</th><th style="border:1px solid #000;padding:3px;">ساعات الإصلاح</th>' +
+        '</tr></thead><tbody>' + (rows || '<tr><td colspan="6" style="border:1px solid #000;padding:6px;text-align:center;">لا توجد أعطال أو صيانة مسجلة</td></tr>') + '</tbody></table>' +
+        '<div style="text-align:center;font-size:9px;margin-top:8px;border-top:1px solid #000;padding-top:4px;">Design By Adel Ibrahim — Regional Blood Transfusion Center - Alexandria</div>';
+      showA4Preview('تقرير الصيانة الشهري', html, 'ppm');
+    }
+
+    function v23ReportCalibration() {
+      const D = getScopedDevices();
+      const rows = D.map(function (d) {
+        return '<tr><td>' + escapeHtml(d.name) + '</td><td>' + escapeHtml(d.id) + '</td><td>' + escapeHtml(d.dept) + '</td><td>' + escapeHtml(d.calCompany || '-') + '</td><td>' + escapeHtml(d.calDate || '-') + '</td><td>' + escapeHtml(d.calNext || '-') + '</td><td>' + escapeHtml(d.calStatus || '-') + '</td></tr>';
+      }).join('');
+      const html = getUnifiedPrintHeaderHTML() +
+        '<h1 style="font-size:13px;font-weight:800;text-align:center;margin:4px 0;">سجل المعايرة لكل جهاز</h1>' +
+        '<table style="width:100%;border-collapse:collapse;font-size:8.5px;"><thead><tr style="background:#e2e8f0">' +
+        '<th style="border:1px solid #000;padding:3px;">الجهاز</th><th style="border:1px solid #000;padding:3px;">الكود</th><th style="border:1px solid #000;padding:3px;">القسم</th><th style="border:1px solid #000;padding:3px;">شركة المعايرة</th><th style="border:1px solid #000;padding:3px;">تاريخ آخر معايرة</th><th style="border:1px solid #000;padding:3px;">المعايرة القادمة</th><th style="border:1px solid #000;padding:3px;">الحالة</th>' +
+        '</tr></thead><tbody>' + rows + '</tbody></table>' +
+        '<div style="text-align:center;font-size:9px;margin-top:8px;border-top:1px solid #000;padding-top:4px;">Design By Adel Ibrahim — Regional Blood Transfusion Center - Alexandria</div>';
+      showA4Preview('سجل المعايرة', html);
+    }
+
+    function v23ReportStatus() {
+      const D = getScopedDevices();
+      const depts = uniqueClean(D.map(function (d) { return d.dept; }).filter(Boolean));
+      const rows = depts.map(function (dp) {
+        const inD = D.filter(function (d) { return normAr(d.dept) === normAr(dp); });
+        const w = inD.filter(function (d) { return normAr(d.status) === normAr('يعمل'); }).length;
+        const b = inD.filter(function (d) { return normAr(d.status).indexOf('لا يعمل') !== -1; }).length;
+        const m = inD.filter(function (d) { return normAr(d.status).indexOf('تحت الصيان') !== -1; }).length;
+        const c = inD.filter(function (d) { return d.critical; }).length;
+        return '<tr><td>' + escapeHtml(dp) + '</td><td>' + inD.length + '</td><td>' + w + '</td><td>' + b + '</td><td>' + m + '</td><td>' + c + '</td></tr>';
+      }).join('');
+      const html = getUnifiedPrintHeaderHTML() +
+        '<h1 style="font-size:13px;font-weight:800;text-align:center;margin:4px 0;">ملخص حالة الأجهزة حسب القسم</h1>' +
+        '<table style="width:100%;border-collapse:collapse;font-size:10px;"><thead><tr style="background:#e2e8f0">' +
+        '<th style="border:1px solid #000;padding:4px;">القسم</th><th style="border:1px solid #000;padding:4px;">الإجمالي</th><th style="border:1px solid #000;padding:4px;">يعمل</th><th style="border:1px solid #000;padding:4px;">لا يعمل</th><th style="border:1px solid #000;padding:4px;">تحت الصيانة</th><th style="border:1px solid #000;padding:4px;">حرج</th>' +
+        '</tr></thead><tbody>' + rows + '</tbody></table>' +
+        '<div style="text-align:center;font-size:9px;margin-top:8px;border-top:1px solid #000;padding-top:4px;">Design By Adel Ibrahim — Regional Blood Transfusion Center - Alexandria</div>';
+      showA4Preview('ملخص حالة الأجهزة', html);
+    }
+
+    function v24FilterCount() {
+      const ids = ['filter-search', 'filter-dept', 'filter-name', 'filter-brand', 'filter-building', 'filter-country', 'filter-status', 'filter-critical', 'filter-role', 'filter-contract', 'filter-warranty', 'filter-cal', 'filter-ppm-group', 'filter-vendor', 'filter-ppm-owner'];
+      let n = 0;
+      ids.forEach(function (id) { const el = document.getElementById(id); if (el && String(el.value || '').trim()) n++; });
+      const badge = document.getElementById('filters-count');
+      if (badge) { badge.textContent = n; badge.classList.toggle('hidden', !n); }
+      return n;
+    }
+
+    function v24InitFilters() {
+      const btn = document.getElementById('btn-toggle-filters');
+      const box = document.getElementById('dev-filters');
+      if (btn && box && !btn.dataset.wired) {
+        btn.dataset.wired = '1';
+        btn.addEventListener('click', function () {
+          const open = box.classList.toggle('open');
+          const c = document.getElementById('filters-caret');
+          if (c) c.textContent = open ? 'إخفاء' : 'إظهار';
+        });
+      }
+      v24FilterCount();
+    }
+
+    function v23Init() {
+      const bell = document.getElementById('alert-bell');
+      if (bell) bell.addEventListener('click', function () { switchTab('admin'); });
+      const btnA = document.getElementById('v23-refresh-audit');
+      if (btnA) btnA.addEventListener('click', v23LoadAudit);
+      ['v23-audit-action', 'v23-audit-dept'].forEach(function (id) {
+        const el = document.getElementById(id);
+        if (el) el.addEventListener('change', v23LoadAudit);
+      });
+      const r1 = document.getElementById('v23-report-maint'); if (r1) r1.addEventListener('click', v23ReportMaintenance);
+      const r2 = document.getElementById('v23-report-cal'); if (r2) r2.addEventListener('click', v23ReportCalibration);
+      const r3 = document.getElementById('v23-report-status'); if (r3) r3.addEventListener('click', v23ReportStatus);
+    }
+
     /* ================= DATA ASSISTANT ================= */
     let assistantLog = [];
 
@@ -5653,12 +6055,19 @@ INVENTORY_SEED.forEach(function (d) {
       }
 
       /* ---------- الحرارة ---------- */
-      if (has('حراره', 'حرارة', 'تبريد', 'درجات', 'temperature', 'الثلاجات')) {
+      if ((has('غلط', 'شاذ', 'مش مظبوط', 'غير طبيعي') && has('حرار', 'قراء', 'تبريد', 'درج')) || (has('ناقص', 'ناقصه', 'مش متسجل', 'فترات', 'مواعيد') && has('قراء', 'حرار', 'تبريد')) || has('قراءات', 'قراءه', 'قراءة', 'حراره', 'حرارة', 'تبريد', 'درجات', 'temperature', 'الثلاجات', 'خارج المدى', 'خارج النطاق', 'خارج الحدود', 'اعلى من المدى', 'اقل من المدى', 'حرارة غلط', 'قراءة غلط', 'قراءه غلط', 'قراءات غلط', 'قراءة شاذة', 'قراءات شاذة', 'شاذة')) {
+        normalizeTempSlots();
         const cold = coldChainDevices();
         const today = todayYmd();
         const logs = state.tempLogs || [];
         const todayLogs = logs.filter(l => l.date === today);
-        const missing = cold.filter(d => !todayLogs.some(l => l.deviceId === d.id));
+        const elapsedSlots = tempSlotsElapsedToday();
+        const slotGaps = cold.map(function (d) {
+          const m = tempSlotsForDay(d.id, today);
+          const miss = elapsedSlots.filter(function (sl) { return !m[sl]; });
+          return { d: d, miss: miss };
+        }).filter(function (x) { return x.miss.length; });
+        const missingSlotsTotal = slotGaps.reduce(function (acc, x) { return acc + x.miss.length; }, 0);
         const out = [];
         cold.forEach(function (d) {
           const last = lastReadingFor(d.id);
@@ -5666,16 +6075,22 @@ INVENTORY_SEED.forEach(function (d) {
           const r = tempRangeFor(d);
           if (!tempInRange(Number(last.temp), r)) out.push({ d: d, last: last, r: r });
         });
-        if (has('ناقص', 'مش متسجل', 'من غير قراءه', 'مفيش قراءه', 'الناقص')) {
-          return 'أجهزة التبريد من غير قراءة النهاردة: <b>' + missing.length + '</b> من ' + cold.length + '.' +
-            (missing.length ? '<br>' + assistantList(missing) : '<br>كل الأجهزة متسجل لها قراءة النهاردة.');
+        if (has('ناقص', 'مش متسجل', 'من غير قراءه', 'مفيش قراءه', 'الناقص', 'فترات', 'مواعيد')) {
+          if (!slotGaps.length) return 'كل أجهزة التبريد مسجلة قراءاتها النهاردة — ' + elapsedSlots.length + ' من ' + tempSlotTimes().length + ' فترات لكل جهاز.';
+          const items = slotGaps.slice(0, 10).map(function (x) {
+            return '<li class="py-0.5">' + escapeHtml(x.d.name) + ' — ' + escapeHtml(x.d.id) + ' — ناقص ' + x.miss.length + ': ' + x.miss.map(function (sl) { return escapeHtml(tempSlotLabel(sl)); }).join(' / ') + '</li>';
+          }).join('');
+          return 'أجهزة ناقصها قراءات النهاردة: <b>' + slotGaps.length + '</b> من ' + cold.length +
+            ' — إجمالي الفترات الناقصة: <b>' + missingSlotsTotal + '</b> من ' + (cold.length * elapsedSlots.length) + '.' +
+            '<ul class="list-disc pr-4">' + items + '</ul>' +
+            (slotGaps.length > 10 ? '<div class="text-[11px] text-slate-500 mt-1">وفي ' + (slotGaps.length - 10) + ' جهاز كمان.</div>' : '');
         }
         const outHtml = out.slice(0, 10).map(function (o) {
           return '<li class="py-0.5">' + escapeHtml(o.d.name) + ' — ' + escapeHtml(o.d.id) + ' — القراءة <b>' + escapeHtml(o.last.temp) + '</b> (المدى ' + o.r.min + ' / ' + o.r.max + ') — ' + escapeHtml(o.last.date + ' ' + o.last.shift) + '</li>';
         }).join('');
         return 'قراءات خارج المدى: <b>' + out.length + '</b> من ' + cold.length + ' جهاز تبريد.' +
           (out.length ? '<ul class="list-disc pr-4">' + outHtml + '</ul>' : '') +
-          '<br>أجهزة من غير قراءة النهاردة: <b>' + missing.length + '</b> — قراءات النهاردة: <b>' + todayLogs.length + '</b>.';
+          '<br>أجهزة ناقصها فترات النهاردة: <b>' + slotGaps.length + '</b> (إجمالي ' + missingSlotsTotal + ' فترة) — قراءات النهاردة: <b>' + todayLogs.length + '</b> من ' + (cold.length * elapsedSlots.length) + ' فترة مطلوبة.';
       }
 
       /* ---------- التدريب ---------- */
@@ -5850,22 +6265,100 @@ INVENTORY_SEED.forEach(function (d) {
     }
     function tempInRange(t, r) { return t >= r.min && t <= r.max; }
     function todayISO() { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+    /* ===== v29: قراءات الحرارة على ٣ مواعيد ثابتة (11:00 / 15:00 / 19:00) ===== */
+    function tempSlotDefaults() { return ['11:00', '15:00', '19:00']; }
+    function tempSlotTimes() {
+      try {
+        const raw = localStorage.getItem('cmms_temp_slot_times');
+        if (raw) { const a = JSON.parse(raw); if (Array.isArray(a) && a.length) return a.map(String).slice().sort(); }
+      } catch (e) {}
+      if (state && Array.isArray(state.tempSlotTimes) && state.tempSlotTimes.length) return state.tempSlotTimes.map(String).slice().sort();
+      return tempSlotDefaults();
+    }
+    function tempSlotLabel(k) {
+      const parts = String(k).split(':');
+      const h = parseInt(parts[0], 10), m = parseInt(parts[1] || '0', 10);
+      if (isNaN(h)) return String(k);
+      const sfx = h < 12 ? 'ص' : (h < 17 ? 'ع' : 'م');
+      const h12 = h % 12 === 0 ? 12 : h % 12;
+      return h12 + ':' + String(m).padStart(2, '0') + ' ' + sfx;
+    }
+    function tempSlotMinutes(k) { const p = String(k).split(':'); return parseInt(p[0], 10) * 60 + parseInt(p[1] || '0', 10); }
+    function tempSlotNow() {
+      const times = tempSlotTimes(); const d = new Date(); const mins = d.getHours() * 60 + d.getMinutes();
+      let best = times[0], bd = Infinity;
+      times.forEach(function (t) { const delta = Math.abs(tempSlotMinutes(t) - mins); if (delta < bd) { bd = delta; best = t; } });
+      return best;
+    }
+    function tempSlotsElapsedToday() {
+      const d = new Date(); const mins = d.getHours() * 60 + d.getMinutes();
+      return tempSlotTimes().filter(function (t) { return tempSlotMinutes(t) <= mins; });
+    }
+    // تحويل أي صف قديم (صباحاً/مساءً أو 00/04/...) إلى أقرب موعد من المواعيد الحالية
+    function tempRowSlot(l) {
+      if (!l) return null;
+      const times = tempSlotTimes();
+      const raw = l.slot != null ? String(l.slot) : '';
+      if (times.indexOf(raw) !== -1) return raw;
+      if (/^\d{1,2}$/.test(raw)) { const hh = String(raw).padStart(2, '0') + ':00'; if (times.indexOf(hh) !== -1) return hh; }
+      let mins = null;
+      const sh = String(l.shift == null ? '' : l.shift).trim();
+      if (sh === 'م' || sh.indexOf('مساء') !== -1) mins = 19 * 60;
+      else if (sh === 'ص' || sh.indexOf('صباح') !== -1) mins = 11 * 60;
+      else if (/^\d{1,2}:\d{2}$/.test(sh)) mins = tempSlotMinutes(sh);
+      if (mins === null && l.ts) { const t = new Date(l.ts); if (!isNaN(t.getTime())) mins = t.getHours() * 60 + t.getMinutes(); }
+      if (mins === null) return null;
+      let best = times[0], bd = Infinity;
+      times.forEach(function (t) { const delta = Math.abs(tempSlotMinutes(t) - mins); if (delta < bd) { bd = delta; best = t; } });
+      return best;
+    }
+    function normalizeTempSlots() {
+      (state.tempLogs || []).forEach(function (l) {
+        if (!l.slot) {
+          const sl = tempRowSlot(l);
+          if (sl) { l.legacyShift = l.shift; l.slot = sl; l.shift = tempSlotLabel(sl); }
+        }
+      });
+    }
+    function tempSlotsForDay(deviceId, day) {
+      const map = {};
+      (state.tempLogs || []).forEach(function (l) {
+        if (l.deviceId !== deviceId || l.date !== day) return;
+        const sl = tempRowSlot(l);
+        if (sl && !map[sl]) map[sl] = l;
+      });
+      return map;
+    }
+    function setTempSlotTimes(arr) {
+      const clean = (arr || []).map(String).filter(function (x) { return /^\d{1,2}:\d{2}$/.test(x); }).sort();
+      if (clean.length !== 3) { showToast('لازم ٣ مواعيد بالظبط', 'error'); return false; }
+      state.tempSlotTimes = clean;
+      try { localStorage.setItem('cmms_temp_slot_times', JSON.stringify(clean)); } catch (e) {}
+      try { if (window.CMMS_CLOUD && window.CMMS_CLOUD.saveConfig) window.CMMS_CLOUD.saveConfig('temp_slot_times', clean); } catch (e) {}
+      showToast('تم حفظ مواعيد القراءة: ' + clean.map(tempSlotLabel).join(' / '));
+      renderTemp();
+      return true;
+    }
+
     function lastReadingFor(deviceId) {
       const logs = (state.tempLogs || []).filter(l => l.deviceId === deviceId);
       if (!logs.length) return null;
-      return logs.slice().sort((a, b) => String(b.date + b.shift).localeCompare(String(a.date + a.shift)))[0];
+      return logs.slice().sort(function (a, b) {
+        return String(b.date + String(tempRowSlot(b) || '')).localeCompare(String(a.date + String(tempRowSlot(a) || '')));
+      })[0];
     }
     function addTempReading(e) {
       if (e) e.preventDefault();
       const deviceId = document.getElementById('temp-device').value;
       const date = document.getElementById('temp-date').value || todayISO();
-      const shift = document.getElementById('temp-shift').value;
+      const slotKey = document.getElementById('temp-shift').value || tempSlotNow();
       const temp = parseFloat(document.getElementById('temp-value').value);
       const note = (document.getElementById('temp-note').value || '').trim();
       if (!deviceId || isNaN(temp)) return showToast('اختار الجهاز واكتب الدرجة', 'error');
       if (!Array.isArray(state.tempLogs)) state.tempLogs = [];
       const sess = lcSession();
-      state.tempLogs.unshift({ deviceId: deviceId, date: date, shift: shift, temp: temp, note: note, by: (sess && sess.name) || 'غير معروف', ts: new Date().toISOString() });
+      state.tempLogs = (state.tempLogs || []).filter(function (l) { return !(l.deviceId === deviceId && l.date === date && tempRowSlot(l) === slotKey); });
+      state.tempLogs.unshift({ deviceId: deviceId, date: date, slot: slotKey, shift: tempSlotLabel(slotKey), temp: temp, note: note, by: (sess && sess.name) || 'غير معروف', ts: new Date().toISOString() });
       saveState();
       document.getElementById('temp-value').value = '';
       document.getElementById('temp-note').value = '';
@@ -5881,6 +6374,7 @@ INVENTORY_SEED.forEach(function (d) {
       saveState(); renderTemp();
     }
     function renderTemp() {
+      normalizeTempSlots();
       const devs = coldChainDevices();
       const logs = state.tempLogs || [];
       const today = todayISO();
@@ -5893,7 +6387,19 @@ INVENTORY_SEED.forEach(function (d) {
           const last = lastReadingFor(d.id);
           const ok = last ? tempInRange(last.temp, r) : null;
           if (ok === false) outCount++;
-          if (!last || last.date !== today) missing++;
+          const slotMap = tempSlotsForDay(d.id, today);
+          const elapsed = tempSlotsElapsedToday();
+          const missSlots = elapsed.filter(function (sl) { return !slotMap[sl]; });
+          missing += missSlots.length;
+          const slotChips = tempSlotTimes().map(function (sl) {
+            const rec = slotMap[sl];
+            const isFuture = elapsed.indexOf(sl) === -1;
+            if (rec) {
+              const okr = tempInRange(Number(rec.temp), r);
+              return '<span title="' + escapeAttr((rec.by || '') + ' ' + (rec.date || '')) + '" class="inline-flex items-center px-1.5 py-0.5 rounded-md text-[10px] font-bold ' + (okr ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800') + '">' + escapeHtml(tempSlotLabel(sl)) + ' · ' + escapeHtml(String(rec.temp)) + '</span>';
+            }
+            return '<span class="inline-flex items-center px-1.5 py-0.5 rounded-md text-[10px] font-bold ' + (isFuture ? 'bg-slate-50 text-slate-400' : 'bg-amber-100 text-amber-800') + '">' + escapeHtml(tempSlotLabel(sl)) + (isFuture ? '' : ' · ناقصة') + '</span>';
+          }).join(' ');
           const badge = ok === null ? '<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-slate-100 text-slate-600">مفيش قراءة</span>'
             : ok ? '<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-700">داخل المدى</span>'
             : '<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-rose-100 text-rose-700">خارج المدى</span>';
@@ -5902,8 +6408,9 @@ INVENTORY_SEED.forEach(function (d) {
             '<td class="px-3 py-2 font-mono" dir="ltr">' + r.min + ' / ' + r.max + '</td>' +
             '<td class="px-3 py-2">' + (last ? escapeHtml(last.date + ' ' + last.shift) : '-') + '</td>' +
             '<td class="px-3 py-2 font-bold">' + (last ? last.temp : '-') + '</td>' +
+            '<td class="px-3 py-2"><div class="flex flex-wrap gap-1">' + slotChips + '</div></td>' +
             '<td class="px-3 py-2">' + badge + '</td></tr>';
-        }).join('') || '<tr><td colspan="6" class="px-3 py-4 text-center text-slate-500">مفيش أجهزة تبريد مسجلة. ضيف ثلاجة أو فريزر من «إضافة / تعديل جهاز».</td></tr>';
+        }).join('') || '<tr><td colspan="7" class="px-3 py-4 text-center text-slate-500">مفيش أجهزة تبريد مسجلة. ضيف ثلاجة أو فريزر من «إضافة / تعديل جهاز».</td></tr>';
       }
       const kd = document.getElementById('temp-kpi-devices'); if (kd) kd.textContent = devs.length;
       const kt = document.getElementById('temp-kpi-today'); if (kt) kt.textContent = todayLogs.length;
@@ -5934,6 +6441,22 @@ INVENTORY_SEED.forEach(function (d) {
       }
       const dt = document.getElementById('temp-date');
       if (dt && !dt.value) dt.value = todayISO();
+      const shSel = document.getElementById('temp-shift');
+      if (shSel) {
+        const times = tempSlotTimes();
+        const sig = times.join(',');
+        if (shSel.dataset.sig !== sig || !shSel.dataset.init) {
+          const keep = shSel.value;
+          shSel.innerHTML = times.map(function (t) { return '<option value="' + escapeAttr(t) + '">' + escapeHtml(tempSlotLabel(t)) + '</option>'; }).join('');
+          shSel.dataset.sig = sig;
+          shSel.value = (!shSel.dataset.init || times.indexOf(keep) === -1) ? tempSlotNow() : keep;
+          shSel.dataset.init = '1';
+        }
+      }
+      ['temp-slot-1', 'temp-slot-2', 'temp-slot-3'].forEach(function (id, i) {
+        const el = document.getElementById(id);
+        if (el && !el.dataset.init) { el.value = tempSlotTimes()[i] || ''; el.dataset.init = '1'; }
+      });
       const hint = document.getElementById('temp-range-hint');
       if (hint) {
         const d = (state.devices || []).find(x => x.id === (sel ? sel.value : ''));
@@ -6038,6 +6561,11 @@ INVENTORY_SEED.forEach(function (d) {
 
     document.addEventListener('DOMContentLoaded', function () {
       try { document.getElementById('temp-form')?.addEventListener('submit', addTempReading); } catch (e) {}
+      try {
+        document.getElementById('btn-save-slot-times')?.addEventListener('click', function () {
+          setTempSlotTimes([document.getElementById('temp-slot-1').value, document.getElementById('temp-slot-2').value, document.getElementById('temp-slot-3').value]);
+        });
+      } catch (e) {}
       try { document.getElementById('temp-device')?.addEventListener('change', renderTemp); } catch (e) {}
       setTimeout(handleDeepLink, 1200);
     });
