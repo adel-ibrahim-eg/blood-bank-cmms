@@ -204,6 +204,33 @@
   <!-- Top Header -->
   <header class="bg-white border-b border-slate-200 sticky top-0 z-30 no-print shadow-sm">
     <style>
+      /* v33 — drawer layout: taller rows, real gaps, headings as dividers */
+      #nav-drawer-body { padding: 14px 12px 26px; }
+      #nav-drawer-body > div { margin-bottom: 10px; }
+      #nav-drawer-body > div > p {
+        margin: 0 0 8px; padding: 16px 4px 6px;
+        border-top: 1px solid #e2e8f0;
+        font-size: 11px; font-weight: 800; color: #64748b; letter-spacing: .02em;
+      }
+      #nav-drawer-body > div:first-child > p { border-top: 0; padding-top: 2px; }
+      #drawer-group-daily, #drawer-group-data, #drawer-group-admin, #drawer-group-help, #drawer-group-account {
+        display: flex; flex-direction: column; gap: 6px;
+      }
+      #nav-drawer-body [id^="drawer-group-"] > * + * { margin-top: 0 !important; }
+      #nav-drawer-body button {
+        min-height: 50px; border-radius: 14px; padding-top: 0; padding-bottom: 0;
+        display: flex; align-items: center; gap: 10px;
+      }
+      #nav-drawer-body button > span:first-child { flex: 1; text-align: right; }
+      #drawer-group-daily > *, #drawer-group-data > *, #drawer-group-admin > *, #drawer-group-help > * {
+        background: #fff !important; border: 1px solid #e2e8f0 !important; color: #1e293b !important;
+      }
+      #drawer-group-daily > *:hover, #drawer-group-data > *:hover, #drawer-group-admin > *:hover, #drawer-group-help > *:hover {
+        background: #f8fafc !important; border-color: #cbd5e1 !important;
+      }
+      #drawer-group-daily > .tab-active { background: #ecfdf5 !important; border-color: #5eead4 !important; color: #115e59 !important; }
+      #drawer-group-daily > #drawer-maint { background: #fffbeb !important; border-color: #fcd34d !important; color: #92400e !important; }
+      #drawer-group-daily > #drawer-maint:hover { background: #fef3c7 !important; }
       @media (max-width: 640px) {
         #hdr-actions { flex-wrap: nowrap; flex-shrink: 0; }
         #brand-title { font-size: 15px; }
@@ -364,6 +391,10 @@
       <div>
         <p class="px-1 pb-1 text-[10px] font-extrabold text-slate-400 tracking-wide">البيانات والملفات</p>
         <div id="drawer-group-data" class="space-y-1"></div>
+      </div>
+      <div id="drawer-help-wrap">
+        <p class="px-1 pb-1 text-[10px] font-extrabold text-slate-400 tracking-wide">مساعدة</p>
+        <div id="drawer-group-help" class="space-y-1"></div>
       </div>
       <div id="drawer-admin-wrap" class="hidden">
         <p class="px-1 pb-1 text-[10px] font-extrabold text-slate-400 tracking-wide">الإدارة</p>
@@ -6009,7 +6040,8 @@ INVENTORY_SEED.forEach(function (d) {
     };
 
     /* ================= v32: القائمة الجانبية ================= */
-    const V32_DRAWER_ORDER = ['devices', 'device-form', 'critical', 'temp', 'cm', 'ppm', 'calibration', 'training', 'dashboard', 'assistant', 'guide'];
+    const V32_DRAWER_ORDER = ['devices', 'device-form', 'critical', 'temp', 'cm', 'ppm', 'calibration', 'training', 'dashboard'];
+    const V32_HELP_ORDER = ['assistant', 'guide'];
     /* ===== v32: KPI tiles -> filtered list, filter chip, maintenance entry ===== */
     const V32_FILTER_IDS = ['filter-search','filter-dept','filter-name','filter-brand','filter-building','filter-country','filter-status','filter-critical','filter-role','filter-contract','filter-warranty','filter-cal','filter-ppm-group','filter-vendor','filter-ppm-owner'];
     function v32SetFilter(id, v) { const el = document.getElementById(id); if (el) el.value = v; }
@@ -6159,6 +6191,19 @@ INVENTORY_SEED.forEach(function (d) {
       // 1) شاشات العمل اليومي — تُنقل كما هي حتى تظل بنفس الوظائف
       const tabs = {};
       document.querySelectorAll('.nav-tab').forEach(function (t) { tabs[t.dataset.tab] = t; });
+      const helpWrap = document.getElementById('drawer-help-wrap');
+      const accountGroup = document.getElementById('drawer-group-account');
+      const drawerBody = document.getElementById('nav-drawer-body');
+      const accountWrap = accountGroup ? accountGroup.parentElement : null;
+      if (helpWrap && drawerBody && accountWrap) drawerBody.insertBefore(helpWrap, accountWrap);
+      V32_HELP_ORDER.forEach(function (k) {
+        const t = tabs[k];
+        const help = document.getElementById('drawer-group-help');
+        if (!t || !help) return;
+        v32DrawerStyle(t);
+        help.appendChild(t);
+        t.addEventListener('click', function () { v32OpenDrawer(false); });
+      });
       V32_DRAWER_ORDER.forEach(function (k) {
         const t = tabs[k];
         if (!t) return;
