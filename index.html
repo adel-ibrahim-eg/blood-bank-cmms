@@ -4,6 +4,17 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>برنامج ادارة الاجهزة الطبية — سجل أجهزة المركز الإقليمي لخدمات نقل الدم بالإسكندرية</title>
+  <!-- PWA -->
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <meta name="theme-color" content="#0f766e" />
+  <meta name="application-name" content="الأجهزة الطبية" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="الأجهزة الطبية" />
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <script defer src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
@@ -112,6 +123,13 @@
         <h1 id="lc-title" class="text-xl font-extrabold text-slate-900">تسجيل الدخول</h1>
         <p class="text-[11px] text-slate-500">برنامج إدارة الأجهزة الطبية — المركز الإقليمي لخدمات نقل الدم بالإسكندرية</p>
       </div>
+      <div class="rounded-xl border border-indigo-200 bg-indigo-50/60">
+        <button type="button" class="team-public-toggle w-full flex items-center justify-between gap-2 px-3 py-2 text-xs font-extrabold text-indigo-900">
+          <span class="inline-flex items-center gap-1.5"><i data-lucide="users-2" class="w-4 h-4"></i> الأجهزة الطبية</span>
+          <span class="team-public-caret text-[11px] font-bold text-indigo-700">عرض الأسماء</span>
+        </button>
+        <div class="team-public-list hidden px-3 pb-2.5 space-y-1"></div>
+      </div>
       <form id="lc-form" class="space-y-3">
         <div id="lc-name-wrap" class="hidden">
           <label class="block text-xs font-bold text-slate-700 mb-1">الاسم</label>
@@ -150,6 +168,13 @@
         <button type="button" id="auth-mode-login" class="flex-1 py-2 rounded-lg bg-white text-teal-800 shadow-sm">تسجيل الدخول</button>
         <button type="button" id="auth-mode-signup" class="flex-1 py-2 rounded-lg text-slate-600">إنشاء حساب جديد</button>
       </div>
+      <div class="rounded-xl border border-indigo-200 bg-indigo-50/60">
+        <button type="button" class="team-public-toggle w-full flex items-center justify-between gap-2 px-3 py-2 text-xs font-extrabold text-indigo-900">
+          <span class="inline-flex items-center gap-1.5"><i data-lucide="users-2" class="w-4 h-4"></i> الأجهزة الطبية</span>
+          <span class="team-public-caret text-[11px] font-bold text-indigo-700">عرض الأسماء</span>
+        </button>
+        <div class="team-public-list hidden px-3 pb-2.5 space-y-1"></div>
+      </div>
       <form id="auth-form" class="space-y-3 text-sm">
         <div id="auth-name-wrap" class="hidden">
           <label class="block text-xs font-bold text-slate-700 mb-1">الاسم الكامل</label>
@@ -178,11 +203,19 @@
 
   <!-- Top Header -->
   <header class="bg-white border-b border-slate-200 sticky top-0 z-30 no-print shadow-sm">
-    <div class="max-w-[1440px] mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+    <style>
+      @media (max-width: 640px) {
+        #hdr-actions { flex-wrap: nowrap; flex-shrink: 0; }
+        #brand-title { font-size: 15px; }
+        #cloud-status { display: none !important; }
+        #btn-menu { margin-inline-end: 2px; }
+      }
+    </style>
+    <div class="max-w-[1440px] mx-auto px-3 sm:px-4 py-2 sm:py-3 flex flex-wrap items-center justify-between gap-2 sm:gap-3">
       <div class="flex items-center gap-3">
         <!-- Hospital Logo Slot (Clickable to upload logo directly) -->
-        <label class="relative group cursor-pointer shrink-0" title="اضغط لرفع شعار المركز الإقليمي لخدمات نقل الدم بالإسكندرية">
-          <div id="header-logo-box" class="w-12 h-12 rounded-xl bg-teal-700 text-white flex items-center justify-center shadow-sm overflow-hidden border border-slate-200">
+        <label id="brand-logo-label" class="relative group cursor-pointer shrink-0" title="اضغط لرفع شعار المركز الإقليمي لخدمات نقل الدم بالإسكندرية">
+          <div id="header-logo-box" class="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-teal-700 text-white flex items-center justify-center shadow-sm overflow-hidden border border-slate-200">
             <i data-lucide="eye" class="w-7 h-7"></i>
           </div>
           <span class="hidden group-hover:flex absolute inset-0 rounded-xl bg-slate-900/60 text-white text-[9px] font-bold items-center justify-center text-center leading-tight">
@@ -191,15 +224,37 @@
           <input id="input-hospital-logo" type="file" accept="image/*" class="hidden" />
         </label>
         <div>
-          <h1 class="text-lg sm:text-xl font-extrabold text-slate-900 leading-tight">برنامج ادارة الاجهزة الطبية</h1>
-          <p class="text-[11px] sm:text-xs text-slate-500">المركز الإقليمي لخدمات نقل الدم بالإسكندرية • Regional Blood Transfusion Center - Alexandria</p>
+          <h1 id="brand-title" class="text-base sm:text-xl font-extrabold text-slate-900 leading-tight">برنامج ادارة الاجهزة الطبية</h1>
+          <p id="brand-sub" class="hidden sm:block text-[11px] sm:text-xs text-slate-500">المركز الإقليمي لخدمات نقل الدم بالإسكندرية • Regional Blood Transfusion Center - Alexandria</p>
         </div>
       </div>
 
       <!-- Actions -->
-      <div id="hdr-actions" class="flex flex-wrap items-center gap-2">
+      <div id="hdr-actions" class="flex flex-nowrap items-center gap-2">
+        <button id="btn-add-device-quick" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-teal-700 text-white text-xs font-extrabold hover:bg-teal-800">
+          <i data-lucide="plus" class="w-4 h-4"></i> جهاز
+        </button>
+        <button id="btn-menu" type="button" class="inline-flex items-center justify-center w-11 h-11 shrink-0 me-1 rounded-xl bg-slate-100 text-slate-800 border border-slate-200 hover:bg-slate-200" aria-label="القائمة" aria-controls="nav-drawer" aria-expanded="false">
+          <svg viewBox="0 0 24 24" class="w-6 h-6 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true" focusable="false">
+            <path d="M4 6.5h16"></path>
+            <path d="M4 12h16"></path>
+            <path d="M4 17.5h16"></path>
+          </svg>
+        </button>
         <button id="alert-bell" type="button" class="hidden relative inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-bold border bg-emerald-50 text-emerald-700 border-emerald-200"></button>
         <span id="cloud-status" class="inline-flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-bold bg-slate-100 text-slate-600 border border-slate-200">غير متصل</span>
+        <button id="btn-users-admin" type="button" class="hidden items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold bg-sky-50 text-sky-800 border border-sky-200 hover:bg-sky-100 transition">
+          <i data-lucide="users" class="w-4 h-4"></i> المستخدمون
+        </button>
+        <button id="btn-branding-admin" type="button" class="hidden items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold bg-teal-50 text-teal-800 border border-teal-200 hover:bg-teal-100 transition">
+          <i data-lucide="image" class="w-4 h-4"></i> هوية المركز
+        </button>
+        <button id="btn-team" type="button" class="hidden items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold bg-indigo-50 text-indigo-800 border border-indigo-200 hover:bg-indigo-100 transition">
+          <i data-lucide="users-2" class="w-4 h-4"></i> الفريق
+        </button>
+        <button id="btn-my-pass" type="button" class="hidden items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-50 text-slate-700 border border-slate-200 hover:bg-slate-100 transition">
+          <i data-lucide="key" class="w-4 h-4"></i> كلمة المرور
+        </button>
         <button id="btn-sheet-map" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold bg-violet-50 text-violet-700 border border-violet-200 hover:bg-violet-100 transition">
           <i data-lucide="git-branch" class="w-4 h-4"></i>
           خريطة الأقسام
@@ -289,6 +344,42 @@
     </div>
   </header>
 
+  <!-- v32: القائمة الجانبية -->
+  <div id="nav-drawer-backdrop" class="hidden fixed inset-0 bg-slate-900/50 z-[240] no-print"></div>
+  <aside id="nav-drawer" class="fixed top-0 left-0 h-full w-[86vw] max-w-[330px] bg-white z-[250] shadow-2xl no-print flex flex-col -translate-x-full transition-transform duration-200" style="transform: translateX(-100%);">
+    <div class="flex items-center justify-between gap-2 px-4 py-3 border-b border-slate-200">
+      <div class="min-w-0">
+        <p class="text-sm font-extrabold text-slate-900">القائمة</p>
+        <p id="drawer-user" class="text-[11px] text-slate-500 truncate"></p>
+      </div>
+      <button type="button" id="btn-menu-close" class="w-9 h-9 rounded-lg bg-slate-100 text-slate-700 flex items-center justify-center" aria-label="إغلاق">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+    </div>
+    <div id="nav-drawer-body" class="flex-1 overflow-y-auto p-3 space-y-4">
+      <div>
+        <p class="px-1 pb-1 text-[10px] font-extrabold text-slate-400 tracking-wide">العمل اليومي</p>
+        <div id="drawer-group-daily" class="space-y-1"></div>
+      </div>
+      <div>
+        <p class="px-1 pb-1 text-[10px] font-extrabold text-slate-400 tracking-wide">البيانات والملفات</p>
+        <div id="drawer-group-data" class="space-y-1"></div>
+      </div>
+      <div id="drawer-admin-wrap" class="hidden">
+        <p class="px-1 pb-1 text-[10px] font-extrabold text-slate-400 tracking-wide">الإدارة</p>
+        <div id="drawer-group-admin" class="space-y-1"></div>
+      </div>
+      <div>
+        <p class="px-1 pb-1 text-[10px] font-extrabold text-slate-400 tracking-wide">الحساب</p>
+        <div id="drawer-group-account" class="space-y-1">
+          <button type="button" id="drawer-install" onclick="v32InstallApp()" class="hidden w-full items-center justify-start gap-2 px-3 py-2.5 rounded-xl text-sm font-bold bg-teal-50 text-teal-900 border border-teal-200">
+            <span aria-hidden="true">⬇</span><span class="flex-1 text-right">تثبيت على الموبايل</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </aside>
+
   <!-- Main Content -->
   <main class="max-w-[1440px] w-full mx-auto px-4 py-5 flex-1 no-print">
 
@@ -337,6 +428,7 @@
 
     <!-- TAB 2: FULL INVENTORY PAGE (ALL EXCEL COLUMNS + ALL FILTERS + ADD DEVICE BUTTON) -->
     <section id="tab-devices" class="tab-panel hidden space-y-4">
+      <div id="v32-chip-host" class="px-1"></div>
       <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-3">
           <div>
@@ -387,6 +479,11 @@
             <option value="يعمل">يعمل</option>
             <option value="لا يعمل">لا يعمل</option>
             <option value="تحت الصيانة">تحت الصيانة</option>
+          </select>
+          <select id="filter-decom" class="px-2.5 py-2 text-xs border border-slate-200 rounded-xl bg-white focus:ring-2 focus:ring-teal-500 outline-none">
+            <option value="">الأجهزة النشطة</option>
+            <option value="decom">المكهّنة (الأرشيف)</option>
+            <option value="all">الكل (نشط + مكهّن)</option>
           </select>
           <select id="filter-critical" class="px-2.5 py-2 text-xs border border-slate-200 rounded-xl bg-white focus:ring-2 focus:ring-teal-500 outline-none">
             <option value="">التصنيف (حرج / غير حرج)</option>
@@ -682,6 +779,26 @@
                   <option value="لا يعمل">لا يعمل (عاطل)</option>
                   <option value="تحت الصيانة">تحت الصيانة</option>
                 </select>
+              </div>
+              <div class="sm:col-span-2 lg:col-span-4 rounded-2xl border border-rose-200 bg-rose-50/40 p-3">
+                <label class="flex items-center gap-2 text-xs font-extrabold text-rose-900 select-none">
+                  <input type="checkbox" id="dev-decom" class="w-4 h-4 accent-rose-700" />
+                  الجهاز مكهّن (خرج من الخدمة نهائياً)
+                </label>
+                <div id="dev-decom-fields" class="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-2 hidden">
+                  <div>
+                    <label class="block text-[11px] font-bold text-slate-700 mb-1">تاريخ التكهين</label>
+                    <input id="dev-decom-date" type="date" class="w-full px-3 py-2 border border-slate-300 rounded-xl text-xs" />
+                  </div>
+                  <div>
+                    <label class="block text-[11px] font-bold text-slate-700 mb-1">سبب التكهين</label>
+                    <input id="dev-decom-reason" type="text" placeholder="مثال: تلف غير قابل للإصلاح" class="w-full px-3 py-2 border border-slate-300 rounded-xl text-xs" />
+                  </div>
+                  <div>
+                    <label class="block text-[11px] font-bold text-slate-700 mb-1">اعتمده</label>
+                    <input id="dev-decom-by" type="text" placeholder="اسم من اعتمد القرار" class="w-full px-3 py-2 border border-slate-300 rounded-xl text-xs" />
+                  </div>
+                </div>
               </div>
             </div>
           </div>
@@ -1136,7 +1253,7 @@
                 <th class="px-3 py-2 font-bold text-center">إضافة جهاز جديد</th>
               </tr>
             </thead>
-            <tbody id="users-tbody" class="divide-y divide-slate-100"></tbody>
+            <tbody id="users-tbody-legacy" class="divide-y divide-slate-100"></tbody>
           </table>
         </div>
       </div>
@@ -1278,6 +1395,7 @@
   <footer class="bg-white border-t border-slate-200 py-4 px-4 text-center no-print mt-auto">
     <div class="max-w-[1440px] mx-auto">
       <p class="text-xs font-extrabold text-teal-800 tracking-wide">Design By Adel Ibrahim</p>
+      <p class="text-xs font-bold text-teal-800 mt-1"><a href="tel:01065691247" dir="ltr" class="hover:underline">01065691247</a></p>
       <p class="text-xs font-semibold text-slate-600 mt-0.5">Regional Blood Transfusion Center - Alexandria</p>
     </div>
   </footer>
@@ -1386,6 +1504,94 @@
   </div>
 
   <!-- MODAL: CONFIRM DELETE -->
+  <div id="modal-users" class="fixed inset-0 z-50 hidden items-center justify-center p-4 modal-backdrop no-print">
+    <div class="bg-white rounded-2xl shadow-xl w-full max-w-5xl max-h-[90vh] flex flex-col">
+      <div class="flex items-center justify-between gap-2 p-4 border-b border-slate-200">
+        <h3 class="text-base font-extrabold text-slate-900">المستخدمون المسجلون</h3>
+        <div class="flex items-center gap-2">
+          <button type="button" id="btn-users-refresh" class="px-3 py-1.5 rounded-lg bg-slate-100 text-slate-800 text-xs font-bold">تحديث</button>
+          <button type="button" data-close="modal-users" class="px-3 py-1.5 rounded-lg border border-slate-300 text-slate-700 text-xs font-bold">إغلاق</button>
+        </div>
+      </div>
+      <div class="p-4 overflow-auto">
+        <p class="text-[11px] text-slate-500 mb-2">كل من سجّل حساباً من زر «حساب جديد لعضو من الفريق». كلمة المرور نفسها غير مخزّنة ولا تظهر لأحد — لو حد نسيها عيّن له واحدة جديدة من هنا وبلّغه.</p>
+        <div class="overflow-x-auto"><table class="w-full text-xs text-right">
+          <thead class="bg-slate-100 text-slate-700"><tr>
+            <th class="px-3 py-2">الاسم</th><th class="px-3 py-2">اسم المستخدم</th><th class="px-3 py-2">القسم</th><th class="px-3 py-2">الدور</th><th class="px-3 py-2">تاريخ التسجيل</th><th class="px-3 py-2">آخر دخول</th><th class="px-3 py-2">الحالة</th><th class="px-3 py-2">إجراءات</th>
+          </tr></thead><tbody id="users-tbody"></tbody></table></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="modal-branding" class="fixed inset-0 z-50 hidden items-center justify-center p-4 modal-backdrop no-print">
+    <div class="bg-white rounded-2xl shadow-xl w-full max-w-lg flex flex-col">
+      <div class="flex items-center justify-between gap-2 p-4 border-b border-slate-200">
+        <h3 class="text-base font-extrabold text-slate-900">هوية المركز</h3>
+        <button type="button" data-close="modal-branding" class="px-3 py-1.5 rounded-lg border border-slate-300 text-slate-700 text-xs font-bold">إغلاق</button>
+      </div>
+      <div class="p-4 space-y-3">
+        <div>
+          <label class="block text-[11px] font-bold text-slate-700 mb-1">اسم البرنامج / المركز</label>
+          <input id="branding-name" type="text" class="w-full px-3 py-2 text-xs border border-slate-300 rounded-xl" />
+        </div>
+        <div>
+          <label class="block text-[11px] font-bold text-slate-700 mb-1">السطر التعريفي</label>
+          <input id="branding-sub" type="text" class="w-full px-3 py-2 text-xs border border-slate-300 rounded-xl" />
+        </div>
+        <div>
+          <label class="block text-[11px] font-bold text-slate-700 mb-1">الشعار</label>
+          <div class="flex items-center gap-3">
+            <div id="branding-logo-preview" class="w-14 h-14 rounded-xl border border-slate-200 bg-slate-50 flex items-center justify-center overflow-hidden"></div>
+            <label class="px-3 py-2 rounded-xl bg-slate-800 text-white text-xs font-bold cursor-pointer">اختيار صورة<input id="branding-logo-input" type="file" accept="image/*" class="hidden" /></label>
+            <button type="button" id="branding-logo-reset" class="px-3 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold">الشعار الافتراضي</button>
+          </div>
+        </div>
+        <p class="text-[11px] text-rose-700 bg-rose-50 border border-rose-200 rounded-xl px-3 py-2">تعديل الاسم أو الشعار أو بيانات المركز للمسؤول فقط. أي حساب آخر يشوفهم ومش يقدر يغيّرهم.</p>
+        <button type="button" id="btn-save-branding" class="w-full py-2.5 rounded-xl bg-teal-700 text-white text-sm font-extrabold">حفظ الهوية</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="modal-team" class="fixed inset-0 z-50 hidden items-center justify-center p-4 modal-backdrop no-print">
+    <div class="bg-white rounded-2xl shadow-xl w-full max-w-lg max-h-[90vh] flex flex-col">
+      <div class="flex items-center justify-between gap-2 p-4 border-b border-slate-200">
+        <h3 class="text-base font-extrabold text-slate-900">فريق هندسة الأجهزة الطبية</h3>
+        <button type="button" data-close="modal-team" class="px-3 py-1.5 rounded-lg border border-slate-300 text-slate-700 text-xs font-bold">إغلاق</button>
+      </div>
+      <div class="p-4 overflow-auto space-y-3">
+        <div id="team-list" class="space-y-2"></div>
+        <div id="team-admin-box" class="hidden border-t border-slate-200 pt-3 space-y-2">
+          <p class="text-[11px] font-bold text-slate-600">إضافة عضو</p>
+          <div class="flex flex-wrap gap-2">
+            <input id="team-new-name" type="text" placeholder="الاسم" class="flex-1 min-w-[120px] px-3 py-2 text-xs border border-slate-300 rounded-xl" />
+            <input id="team-new-phone" type="tel" dir="ltr" placeholder="رقم التليفون (اختياري)" class="flex-1 min-w-[120px] px-3 py-2 text-xs border border-slate-300 rounded-xl" />
+            <button type="button" id="btn-team-add" class="px-3 py-2 rounded-xl bg-slate-800 text-white text-xs font-bold">إضافة</button>
+          </div>
+          <label class="flex items-center gap-2 text-[11px] font-bold text-slate-700">
+            <input type="checkbox" id="team-show-phones" class="w-4 h-4 accent-teal-700" /> إظهار الأرقام للزوار في شاشة الدخول
+          </label>
+          <button type="button" id="btn-team-save" class="w-full py-2.5 rounded-xl bg-teal-700 text-white text-sm font-extrabold">حفظ القائمة</button>
+          <p class="text-[11px] text-rose-700">تعديل القائمة للمسؤول فقط.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="modal-pass" class="fixed inset-0 z-50 hidden items-center justify-center p-4 modal-backdrop no-print">
+    <div class="bg-white rounded-2xl shadow-xl w-full max-w-sm flex flex-col">
+      <div class="flex items-center justify-between gap-2 p-4 border-b border-slate-200">
+        <h3 id="pass-title" class="text-sm font-extrabold text-slate-900">كلمة مرور جديدة</h3>
+        <button type="button" data-close="modal-pass" class="px-3 py-1.5 rounded-lg border border-slate-300 text-slate-700 text-xs font-bold">إغلاق</button>
+      </div>
+      <div class="p-4 space-y-3">
+        <p id="pass-hint" class="text-[11px] text-slate-500"></p>
+        <input id="pass-new" type="password" autocomplete="new-password" placeholder="كلمة المرور الجديدة" class="w-full px-3 py-2 text-xs border border-slate-300 rounded-xl" dir="ltr" />
+        <input id="pass-new2" type="password" autocomplete="new-password" placeholder="تأكيد كلمة المرور" class="w-full px-3 py-2 text-xs border border-slate-300 rounded-xl" dir="ltr" />
+        <button type="button" id="btn-save-pass" class="w-full py-2.5 rounded-xl bg-teal-700 text-white text-sm font-extrabold">حفظ</button>
+      </div>
+    </div>
+  </div>
+
   <div id="modal-confirm" class="fixed inset-0 z-50 hidden items-center justify-center p-4 modal-backdrop no-print">
     <div class="bg-white rounded-2xl w-full max-w-sm p-5 shadow-2xl border border-slate-200 space-y-4">
       <h3 class="text-base font-extrabold text-slate-900">هل تريد تأكيد العملية؟</h3>
@@ -2071,9 +2277,10 @@ INVENTORY_SEED.forEach(function (d) {
       };
 
       C.getProfile = async function (uid) {
-        const res = await C.client().from('profiles').select('id,username,name,role,dept').eq('id', uid).maybeSingle();
+        const res = await C.client().rpc('my_profile');
         if (res.error) throw res.error;
-        return res.data || null;
+        const prof = (res.data && Object.keys(res.data).length) ? res.data : null;
+        return prof;
       };
 
       C.boot = async function () {
@@ -2349,6 +2556,40 @@ INVENTORY_SEED.forEach(function (d) {
 
     function deptLabel(d) { const c = DEPT_CODES[d]; return c ? (c + ' - ' + d) : d; }
 
+    /* ===== v30: التكهين ===== */
+    function isDecom(d) { return !!(d && (d.decom === true || d.decom === 'true')); }
+    function decomFilterMode() { const el = document.getElementById('filter-decom'); return el ? el.value : ''; }
+    function passesDecomFilter(d, mode) {
+      const on = isDecom(d);
+      if (mode === 'decom') return on;
+      if (mode === 'all') return true;
+      return !on;
+    }
+    function decomBadge(d) {
+      if (!isDecom(d)) return '';
+      return '<span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-slate-800 text-white" title="' +
+        escapeAttr((d.decomDate || '') + (d.decomReason ? ' — ' + d.decomReason : '') + (d.decomBy ? ' (اعتمده: ' + d.decomBy + ')' : '')) + '">مكهّن' +
+        (d.decomDate ? ' · ' + escapeHtml(d.decomDate) : '') +
+        (d.decomReason ? ' — ' + escapeHtml(String(d.decomReason).slice(0, 40)) : '') + '</span>';
+    }
+    function decomSummary(d) {
+      if (!isDecom(d)) return '-';
+      return 'مكهّن ' + (d.decomDate || '') + (d.decomReason ? ' — ' + d.decomReason : '') + (d.decomBy ? ' (اعتمده: ' + d.decomBy + ')' : '');
+    }
+    window.restoreDevice = function (id) {
+      const d = state.devices.find(function (x) { return x.id === id; });
+      if (!d || !isDecom(d)) return;
+      document.getElementById('confirm-text').textContent = 'إرجاع الجهاز (' + id + ') للخدمة؟ هيفضل في السجل مع الاحتفاظ بتاريخ التكهين والسبب.';
+      pendingDeleteFn = function () {
+        d.decom = false;
+        d.decomRestoredAt = new Date().toISOString();
+        try { if (window.__audit) window.__audit('device_restore', id, { reason: d.decomReason || '', date: d.decomDate || '' }, d.dept); } catch (e) {}
+        saveState(); renderAll(); closeModal('modal-confirm');
+        showToast('تم إرجاع الجهاز للخدمة');
+      };
+      openModal('modal-confirm');
+    };
+
     function getScopedDevices() {
       const sc = window.__scopeDept;
       if (!sc) return state.devices || [];
@@ -2508,18 +2749,20 @@ INVENTORY_SEED.forEach(function (d) {
     function renderDashboard() {
       const k = computeKPIs();
       const summary = [
-        { label: 'إجمالي الأجهزة', value: k.total, color: 'text-slate-900', bg: 'bg-white' },
-        { label: 'تعمل بكفاءة', value: k.working, color: 'text-emerald-700', bg: 'bg-emerald-50/60' },
-        { label: 'تحت الصيانة', value: k.underMaint, color: 'text-amber-700', bg: 'bg-amber-50/60' },
-        { label: 'لا تعمل (عاطلة)', value: k.nonOp, color: 'text-rose-700', bg: 'bg-rose-50/60' },
-        { label: 'أجهزة حرجة (√)', value: k.critical, color: 'text-purple-700', bg: 'bg-purple-50/60' },
-        { label: 'بعقد صيانة (√)', value: k.contracted, color: 'text-teal-700', bg: 'bg-teal-50/60' }
+        { key: 'total', label: 'إجمالي الأجهزة', value: k.total, color: 'text-slate-900', bg: 'bg-white' },
+        { key: 'working', label: 'تعمل بكفاءة', value: k.working, color: 'text-emerald-700', bg: 'bg-emerald-50/60' },
+        { key: 'maint', label: 'تحت الصيانة', value: k.underMaint, color: 'text-amber-700', bg: 'bg-amber-50/60' },
+        { key: 'nonop', label: 'لا تعمل (عاطلة)', value: k.nonOp, color: 'text-rose-700', bg: 'bg-rose-50/60' },
+        { key: 'critical', label: 'أجهزة حرجة (√)', value: k.critical, color: 'text-purple-700', bg: 'bg-purple-50/60' },
+        { key: 'contract', label: 'بعقد صيانة (√)', value: k.contracted, color: 'text-teal-700', bg: 'bg-teal-50/60' }
       ];
       document.getElementById('summary-cards').innerHTML = summary.map(s => `
-        <div class="${s.bg} rounded-2xl border border-slate-200 p-3.5 shadow-sm">
+        <button type="button" onclick="v32KpiGo('${s.key}')" title="اعرض الأجهزة دي في القائمة"
+          class="${s.bg} rounded-2xl border border-slate-200 p-3.5 shadow-sm text-right w-full hover:border-teal-400 hover:shadow transition">
           <div class="text-xs text-slate-500 font-semibold">${s.label}</div>
           <div class="text-2xl font-extrabold ${s.color} mt-1">${s.value}</div>
-        </div>`).join('');
+          <div class="text-[10px] text-teal-700 font-bold mt-0.5">اعرض الأجهزة ›</div>
+        </button>`).join('');
 
       const dups = getAllDuplicateSerials();
       const dupBanner = document.getElementById('dashboard-dup-alert');
@@ -2614,6 +2857,7 @@ INVENTORY_SEED.forEach(function (d) {
       { key: 'calCompany', label: 'شركة المعايرة', defaultOn: false, get: d => d.calCompany || '-' },
       { key: 'calDate', label: 'تاريخ المعايرة', defaultOn: false, get: d => d.calDate || '-' },
       { key: 'calNext', label: 'المعايرة القادمة', defaultOn: false, get: d => d.calNext || '-' },
+      { key: 'decom', label: 'التكهين', defaultOn: false, get: d => decomSummary(d) },
       { key: 'notes', label: 'ملاحظات / موقع تفصيلي', defaultOn: false, get: d => [d.room, d.extraNotes].filter(Boolean).join(' — ') || '-' }
     ];
 
@@ -2633,18 +2877,19 @@ INVENTORY_SEED.forEach(function (d) {
       const grpF = document.getElementById('filter-ppm-group').value;
       const venF = document.getElementById('filter-vendor').value;
       const ownF = document.getElementById('filter-ppm-owner').value;
+      const decomMode = decomFilterMode();
       const dupSet = getAllDuplicateSerials();
 
       return state.devices.filter(d => {
         const matchQ = !q || [d.id, d.name, d.nameEn, d.codeNo, d.sheetDept, d.brand, d.model, d.serial, d.dept, d.vendor, d.country, d.room, d.poNumber, d.extraNotes].join(' ').toLowerCase().includes(q);
         const serLow = String(d.serial ?? '').trim().toLowerCase();
-        return matchQ &&
+        return matchQ && passesDecomFilter(d, decomMode) &&
           (!dept || d.dept === dept) &&
           (!nameF || d.name === nameF) &&
           (!brandF || d.brand === brandF) &&
           (!buildingF || d.building === buildingF) &&
           (!countryF || d.country === countryF) &&
-          (!st || d.status === st) &&
+          (!st || d.status === st || (st === 'لا يعمل' && d.status === 'خارج الخدمة')) &&
           (!critF || String(!!d.critical) === critF) &&
           (!roleF || (d.role || 'أساسي') === roleF) &&
           (!ct || (ct === 'true' && d.contract) || (ct === 'false' && !d.contract) || (ct === 'dupserial' && serLow && dupSet.has(serLow))) &&
@@ -2842,6 +3087,7 @@ INVENTORY_SEED.forEach(function (d) {
       const grpF = document.getElementById('filter-ppm-group').value;
       const venF = document.getElementById('filter-vendor').value;
       const ownF = document.getElementById('filter-ppm-owner').value;
+      const decomMode = decomFilterMode();
 
       const dupSet = getAllDuplicateSerials();
       const dupBtn = document.getElementById('btn-show-duplicates');
@@ -2850,13 +3096,13 @@ INVENTORY_SEED.forEach(function (d) {
       const filtered = getScopedDevices().filter(d => {
         const matchQ = !q || [d.id, d.name, d.brand, d.model, d.serial, d.dept, d.vendor, d.country, d.room, d.poNumber, d.extraNotes].join(' ').toLowerCase().includes(q);
         const serLow = String(d.serial ?? '').trim().toLowerCase();
-        return matchQ &&
+        return matchQ && passesDecomFilter(d, decomMode) &&
           (!dept || d.dept === dept) &&
           (!nameF || d.name === nameF) &&
           (!brandF || d.brand === brandF) &&
           (!buildingF || d.building === buildingF) &&
           (!countryF || d.country === countryF) &&
-          (!st || d.status === st) &&
+          (!st || d.status === st || (st === 'لا يعمل' && d.status === 'خارج الخدمة')) &&
           (!critF || String(!!d.critical) === critF) &&
           (!roleF || (d.role || 'أساسي') === roleF) &&
           (!ct || (ct === 'true' && d.contract) || (ct === 'false' && !d.contract) || (ct === 'dupserial' && serLow && dupSet.has(serLow))) &&
@@ -2890,6 +3136,7 @@ INVENTORY_SEED.forEach(function (d) {
                 <button onclick="openQrModal('${escapeAttr(d.id)}')" title="كود QR للجهاز" class="px-2 py-1 rounded-lg bg-slate-700 text-white hover:bg-slate-800 text-[11px] font-bold">QR</button>
                 <button onclick="editDevice('${escapeAttr(d.id)}')" class="p-1 rounded-lg text-blue-600 hover:bg-blue-50" title="تعديل"><i data-lucide="edit-3" class="w-3.5 h-3.5"></i></button>
                 <button onclick="askDeleteDevice('${escapeAttr(d.id)}')" class="p-1 rounded-lg text-rose-600 hover:bg-rose-50" title="حذف"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
+                ${isDecom(d) ? `<button onclick="restoreDevice('${escapeAttr(d.id)}')" class="px-2 py-1 rounded-lg bg-emerald-700 text-white hover:bg-emerald-800 text-[11px] font-bold" title="إرجاع الجهاز للخدمة">إرجاع</button>` : ''}
               </div>
             </td>
             <td class="px-2 py-1 font-mono font-bold text-teal-800">${d.codeNo ? escapeHtml(d.codeNo) : '<span class="text-slate-400" title="' + escapeAttr(d.id) + '">بدون كود</span>'}</td>
@@ -2906,7 +3153,7 @@ INVENTORY_SEED.forEach(function (d) {
             <td class="px-3 py-2.5">${escapeHtml(d.warranty || '-')}</td>
             <td class="px-2 py-1 font-bold ${d.contract ? 'text-teal-700' : 'text-slate-500'}">${d.contract ? '√ بعقد' : '× بدون'}</td>
             <td class="px-3 py-2.5">${escapeHtml(d.contractEnd || '-')}</td>
-            <td class="px-3 py-2.5">${statusBadge(d.status)}</td>
+            <td class="px-3 py-2.5">${statusBadge(d.status)} ${decomBadge(d)}</td>
             <td class="px-2 py-1 font-bold ${d.critical ? 'text-rose-700' : 'text-slate-600'}">${d.critical ? '√ حرج' : '× غير حرج'}</td>
             <td class="px-3 py-2.5">${escapeHtml(d.role || 'أساسي')}</td>
             <td class="px-3 py-2.5">${escapeHtml(d.ppmOwner || '-')}</td>
@@ -4480,6 +4727,11 @@ INVENTORY_SEED.forEach(function (d) {
       document.getElementById('dev-critical').value = d.critical ? 'true' : 'false';
       document.getElementById('dev-role').value = d.role || 'أساسي';
       document.getElementById('dev-status').value = d.status || 'يعمل';
+      document.getElementById('dev-decom').checked = isDecom(d);
+      document.getElementById('dev-decom-date').value = d.decomDate || '';
+      document.getElementById('dev-decom-reason').value = d.decomReason || '';
+      document.getElementById('dev-decom-by').value = d.decomBy || '';
+      document.getElementById('dev-decom-fields').classList.toggle('hidden', !isDecom(d));
       document.getElementById('dev-warranty').value = d.warranty || 'منتهي';
       document.getElementById('dev-contract').value = d.contract ? 'true' : 'false';
       document.getElementById('dev-contract-end').value = d.contractEnd || '';
@@ -4719,6 +4971,7 @@ INVENTORY_SEED.forEach(function (d) {
 
     /* ---------------- Event Listeners ---------------- */
     document.getElementById('input-hospital-logo').addEventListener('change', async (e) => {
+      if (!v31IsAdmin()) { try { e.target.value = ''; } catch (err) {} showToast('تغيير الشعار للمسؤول فقط', 'error'); return; }
       const file = e.target.files[0];
       if (!file) return;
       try {
@@ -4828,8 +5081,17 @@ INVENTORY_SEED.forEach(function (d) {
         calDate: document.getElementById('dev-cal-date').value, calNext: document.getElementById('dev-cal-next').value,
         room: document.getElementById('dev-room').value.trim(), poNumber: document.getElementById('dev-po-number').value.trim(),
         cost: document.getElementById('dev-cost').value.trim(), extraNotes: document.getElementById('dev-extra-notes').value.trim(),
-        notes: existing ? (existing.notes || {}) : {}
+        notes: existing ? (existing.notes || {}) : {},
+        decom: document.getElementById('dev-decom').checked === true,
+        decomDate: document.getElementById('dev-decom-date').value || '',
+        decomReason: document.getElementById('dev-decom-reason').value.trim(),
+        decomBy: document.getElementById('dev-decom-by').value.trim(),
+        decomRestoredAt: existing ? (existing.decomRestoredAt || '') : ''
       };
+      if (obj.decom) {
+        if (!obj.decomDate) obj.decomDate = todayYmd();
+        document.getElementById('dev-decom-date').value = obj.decomDate;
+      }
       if (origId) {
         const idx = state.devices.findIndex(d => d.id === origId);
         if (idx > -1) state.devices[idx] = obj;
@@ -4839,6 +5101,11 @@ INVENTORY_SEED.forEach(function (d) {
         state.devices.unshift(obj);
         showToast('تمت إضافة الجهاز بنجاح');
       }
+      try {
+        const wasDecom = existing ? isDecom(existing) : false;
+        if (obj.decom && !wasDecom && window.__audit) window.__audit('device_decommission', obj.id, { date: obj.decomDate, reason: obj.decomReason, by: obj.decomBy }, obj.dept);
+        if (!obj.decom && wasDecom && window.__audit) window.__audit('device_restore', obj.id, { date: obj.decomDate, reason: obj.decomReason }, obj.dept);
+      } catch (e) {}
       saveState(); resetDeviceForm(); renderAll(); switchTab('devices');
     });
 
@@ -5133,7 +5400,7 @@ INVENTORY_SEED.forEach(function (d) {
       if (!IS_GAS || currentUserRole !== 'admin') return;
       google.script.run.withSuccessHandler((res) => {
         if (!res || !res.ok) return;
-        const tbody = document.getElementById('users-tbody');
+        const tbody = document.getElementById('users-tbody-legacy');
         if (!tbody) return;
         tbody.innerHTML = res.users.map(u => {
           const isMe = currentUser && u.email === currentUser.email;
@@ -5345,7 +5612,7 @@ INVENTORY_SEED.forEach(function (d) {
       // Standalone empty public copy has no multi-user backend
       currentUserRole = 'admin';
       currentUserPerms = { canEditStatus: true, canAddDevice: true };
-      const utbody = document.getElementById('users-tbody');
+      const utbody = document.getElementById('users-tbody-legacy');
       if (utbody && !utbody.children.length) {
         utbody.innerHTML = `<tr class="hover:bg-slate-50"><td class="px-3 py-2 font-bold">مدير القسم (معاينة)</td><td class="px-3 py-2 font-mono" dir="ltr">admin@hospital.com</td><td class="px-3 py-2 text-center"><input type="checkbox" checked disabled class="w-4 h-4 accent-rose-700" /></td><td class="px-3 py-2 text-center"><input type="checkbox" disabled class="w-4 h-4 accent-slate-700" /></td><td class="px-3 py-2 text-center"><input type="checkbox" checked disabled class="w-4 h-4 accent-indigo-700" /></td><td class="px-3 py-2 text-center"><input type="checkbox" checked disabled class="w-4 h-4 accent-teal-700" /></td></tr>`;
       }
@@ -5439,6 +5706,11 @@ INVENTORY_SEED.forEach(function (d) {
         }
         v23Init();
         v24InitFilters();
+        v31Wire();
+        v31InitAdminUI(u);
+        v32WireDrawer();
+        v31LoadBranding();
+        v31LoadTeam();
         const dd = document.getElementById('v23-audit-dept');
         if (dd && dd.options.length <= 1) {
           const ds = (state.lists && state.lists.depts) || DEFAULT_LISTS.depts;
@@ -5530,6 +5802,7 @@ INVENTORY_SEED.forEach(function (d) {
         const uid = res.data && res.data.user && res.data.user.id;
         const p = uid ? await window.CMMS_CLOUD.getProfile(uid) : null;
         if (!p) { try { await auth.signOut(); } catch (e2) {} return fail('الحساب ده مش مسجّل في البرنامج — راجع مسؤول النظام.'); }
+        if (p.disabled) { try { await auth.signOut(); } catch (e2) {} return fail('الحساب موقوف — كلّم مسؤول النظام.'); }
         const prof = { name: p.name || user, user: p.username || user, role: p.role || 'user', dept: p.dept || '' };
         lcSetSession(prof);
         lcAfterLogin(prof);
@@ -5735,9 +6008,564 @@ INVENTORY_SEED.forEach(function (d) {
       } catch (e) {}
     };
 
+    /* ================= v32: القائمة الجانبية ================= */
+    const V32_DRAWER_ORDER = ['devices', 'device-form', 'critical', 'temp', 'cm', 'ppm', 'calibration', 'training', 'dashboard', 'assistant', 'guide'];
+    /* ===== v32: KPI tiles -> filtered list, filter chip, maintenance entry ===== */
+    const V32_FILTER_IDS = ['filter-search','filter-dept','filter-name','filter-brand','filter-building','filter-country','filter-status','filter-critical','filter-role','filter-contract','filter-warranty','filter-cal','filter-ppm-group','filter-vendor','filter-ppm-owner'];
+    function v32SetFilter(id, v) { const el = document.getElementById(id); if (el) el.value = v; }
+    window.v32ClearAll = function () {
+      V32_FILTER_IDS.forEach(function (id) { v32SetFilter(id, ''); });
+      try { renderDevices(); } catch (e) {}
+      v32RenderChip();
+    };
+    window.v32ClearOne = function (id) {
+      v32SetFilter(id, '');
+      try { renderDevices(); } catch (e) {}
+      v32RenderChip();
+    };
+    window.v32KpiGo = function (kind) {
+      V32_FILTER_IDS.forEach(function (id) { v32SetFilter(id, ''); });
+      if (kind === 'working') v32SetFilter('filter-status', 'يعمل');
+      else if (kind === 'maint') v32SetFilter('filter-status', 'تحت الصيانة');
+      else if (kind === 'nonop') v32SetFilter('filter-status', 'لا يعمل');
+      else if (kind === 'critical') v32SetFilter('filter-critical', 'true');
+      else if (kind === 'contract') v32SetFilter('filter-contract', 'true');
+      switchTab('devices');
+      try { renderDevices(); } catch (e) {}
+      v32RenderChip();
+      try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) {}
+    };
+    window.v32RenderChip = function () {
+      const host = document.getElementById('v32-chip-host');
+      if (!host) return;
+      const parts = [];
+      const st = (document.getElementById('filter-status') || {}).value || '';
+      const crit = (document.getElementById('filter-critical') || {}).value || '';
+      const ct = (document.getElementById('filter-contract') || {}).value || '';
+      const q = ((document.getElementById('filter-search') || {}).value || '').trim();
+      const dept = (document.getElementById('filter-dept') || {}).value || '';
+      if (st) parts.push({ id: 'filter-status', label: 'الحالة: ' + st });
+      if (crit) parts.push({ id: 'filter-critical', label: crit === 'true' ? 'حرجة فقط' : 'غير حرجة' });
+      if (ct === 'dupserial') parts.push({ id: 'filter-contract', label: 'سيريال مكرر' });
+      else if (ct) parts.push({ id: 'filter-contract', label: ct === 'true' ? 'بعقد صيانة' : 'بدون عقد' });
+      if (dept) parts.push({ id: 'filter-dept', label: (typeof deptLabel === 'function' ? deptLabel(dept) : dept) });
+      if (q) parts.push({ id: 'filter-search', label: 'بحث: ' + q });
+      if (!parts.length) { host.innerHTML = ''; return; }
+      host.innerHTML = '<div class="flex flex-wrap items-center gap-2 mb-1">' +
+        parts.map(function (p) {
+          return '<span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-teal-50 text-teal-900 border border-teal-300 text-[12px] font-bold">' +
+            escapeHtml(p.label) +
+            '<button type="button" onclick="v32ClearOne(\'' + p.id + '\')" aria-label="إزالة الفلتر" class="w-5 h-5 rounded-full bg-white text-teal-800 border border-teal-300 leading-none font-extrabold">&times;</button></span>';
+        }).join('') +
+        '<button type="button" onclick="v32ClearAll()" class="px-3 py-1.5 rounded-full bg-slate-100 text-slate-700 border border-slate-300 text-[12px] font-bold">مسح الكل</button></div>';
+    };
+    document.addEventListener('change', function (e) { if (e.target && /^filter-/.test(e.target.id || '')) v32RenderChip(); });
+    document.addEventListener('input', function (e) { if (e.target && /^filter-/.test(e.target.id || '')) v32RenderChip(); });
+    /* ===== v32: install as a phone app (PWA) ===== */
+    let v32InstallEvt = null;
+    function v32ShowInstall(show) {
+      const b = document.getElementById('drawer-install');
+      if (!b) return;
+      b.classList.toggle('hidden', !show);
+      b.classList.toggle('flex', !!show);
+    }
+    function v32IsStandalone() {
+      try { return (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true; } catch (e) { return false; }
+    }
+    window.addEventListener('beforeinstallprompt', function (e) {
+      e.preventDefault();
+      v32InstallEvt = e;
+      if (!v32IsStandalone()) v32ShowInstall(true);
+    });
+    window.addEventListener('appinstalled', function () { v32InstallEvt = null; v32ShowInstall(false); });
+    window.v32InstallApp = function () {
+      if (v32IsStandalone()) { showToast('البرنامج متثبت بالفعل على الشاشة'); v32ShowInstall(false); return; }
+      if (!v32InstallEvt) {
+        showToast('من قائمة المتصفح اختار «إضافة إلى الشاشة الرئيسية»', 'info');
+        return;
+      }
+      v32InstallEvt.prompt();
+      v32InstallEvt.userChoice.then(function () { v32InstallEvt = null; v32ShowInstall(false); }).catch(function () {});
+    };
+    if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+      window.addEventListener('load', function () {
+        navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(function () {});
+      });
+    }
+    if (v32IsStandalone()) { setTimeout(function () { v32ShowInstall(false); }, 0); }
+
+    function v32EnsureMaintEntry() {
+      if (document.getElementById('drawer-maint')) return;
+      const daily = document.getElementById('drawer-group-daily');
+      if (!daily) return;
+      const maint = document.createElement('button');
+      maint.type = 'button';
+      maint.id = 'drawer-maint';
+      v32DrawerStyle(maint, 'bg-amber-50');
+      maint.className += ' text-amber-900';
+      maint.innerHTML = '<span class="flex-1 text-right">الأجهزة تحت الصيانة</span><span id="drawer-maint-count" class="px-2 py-0.5 rounded-full bg-amber-200 text-amber-900 text-[11px] font-extrabold">0</span>';
+      maint.addEventListener('click', function () { v32KpiGo('maint'); v32OpenDrawer(false); });
+      const kids = Array.prototype.slice.call(daily.children);
+      const critEl = kids.filter(function (x) { return (x.textContent || '').indexOf('الحرجة') !== -1; })[0];
+      if (critEl && critEl.nextSibling) daily.insertBefore(maint, critEl.nextSibling);
+      else daily.appendChild(maint);
+    }
+    function v32UpdateMaintCount() {
+      v32EnsureMaintEntry();
+      const el = document.getElementById('drawer-maint-count');
+      if (!el) return;
+      try {
+        const list = (typeof getScopedDevices === 'function' ? getScopedDevices() : state.devices) || [];
+        el.textContent = list.filter(function (d) { return d.status === 'تحت الصيانة'; }).length;
+      } catch (e) {}
+    }
+
+    function v32DrawerStyle(el, tone) {
+      if (!el) return;
+      el.classList.remove('min-w-max');
+      el.classList.add('w-full', 'justify-start', 'px-3', 'py-2.5', 'rounded-xl', 'text-sm', 'font-bold');
+      if (tone) el.classList.add('bg-slate-50');
+    }
+    function v32OpenDrawer(open) {
+      const d = document.getElementById('nav-drawer');
+      const bd = document.getElementById('nav-drawer-backdrop');
+      if (!d || !bd) return;
+      d.style.transform = open ? 'translateX(0)' : 'translateX(-100%)';
+      bd.classList.toggle('hidden', !open);
+      document.body.style.overflow = open ? 'hidden' : '';
+      if (open) { try { v32RefreshDrawerState(); } catch (e) {} }
+    }
+    function v32RefreshDrawerState() {
+      try { v32UpdateMaintCount(); } catch (e) {}
+      const sess = lcSession() || {};
+      const du = document.getElementById('drawer-user');
+      if (du) du.textContent = (sess.name || sess.user || '') + (sess.role === 'admin' ? ' — مسؤول' : (window.__scopeDept ? ' — ' + deptLabel(window.__scopeDept) : ''));
+      document.querySelectorAll('#nav-drawer .nav-tab').forEach(function (t) {
+        const on = t.classList.contains('tab-active');
+        t.classList.toggle('bg-teal-50', on);
+        t.classList.toggle('text-teal-800', on);
+      });
+      const admin = sess.role === 'admin';
+      const wrap = document.getElementById('drawer-admin-wrap');
+      if (wrap) wrap.classList.toggle('hidden', !admin);
+    }
+    function v32BuildDrawer() {
+      const daily = document.getElementById('drawer-group-daily');
+      const data = document.getElementById('drawer-group-data');
+      const admin = document.getElementById('drawer-group-admin');
+      const account = document.getElementById('drawer-group-account');
+      if (!daily || !data || !admin || !account || daily.dataset.built) return;
+
+      // 1) شاشات العمل اليومي — تُنقل كما هي حتى تظل بنفس الوظائف
+      const tabs = {};
+      document.querySelectorAll('.nav-tab').forEach(function (t) { tabs[t.dataset.tab] = t; });
+      V32_DRAWER_ORDER.forEach(function (k) {
+        const t = tabs[k];
+        if (!t) return;
+        v32DrawerStyle(t);
+        daily.appendChild(t);
+        t.addEventListener('click', function () { v32OpenDrawer(false); });
+      });
+      // شاشة الإدارة (إن وُجدت)
+      const adminTab = document.getElementById('nav-admin-tab');
+      if (adminTab) { v32DrawerStyle(adminTab); admin.appendChild(adminTab); adminTab.addEventListener('click', function () { v32OpenDrawer(false); }); }
+
+      // 2) البيانات والملفات
+      ['btn-sheet-map', 'btn-export-csv', 'btn-backup-json', 'btn-drive-backup'].forEach(function (id) {
+        const el = document.getElementById(id);
+        if (el) { v32DrawerStyle(el); data.appendChild(el); }
+      });
+      const importLabel = document.querySelector('label:has(> #input-import-excel)') || (document.getElementById('input-import-excel') || {}).closest ? document.getElementById('input-import-excel').closest('label') : null;
+      if (importLabel) { v32DrawerStyle(importLabel); data.appendChild(importLabel); }
+      const restoreLabel = document.getElementById('input-import-json') ? document.getElementById('input-import-json').closest('label') : null;
+      if (restoreLabel) { v32DrawerStyle(restoreLabel); data.appendChild(restoreLabel); }
+
+      // 3) الإدارة
+      ['btn-users-admin', 'btn-branding-admin', 'btn-team'].forEach(function (id) {
+        const el = document.getElementById(id);
+        if (el) { v32DrawerStyle(el); admin.appendChild(el); }
+      });
+
+      // 4) الحساب
+      ['current-user-badge', 'lc-dept-badge', 'cloud-status', 'btn-my-pass'].forEach(function (id) {
+        const el = document.getElementById(id);
+        if (el) { v32DrawerStyle(el); account.appendChild(el); }
+      });
+      const lo = document.getElementById('btn-logout');
+      if (lo) { v32DrawerStyle(lo); account.appendChild(lo); }
+
+      // ☰ في أقصى الشمال: آخر عنصر في شريط الأدوات
+      const menuBtn = document.getElementById('btn-menu');
+      const hdr = document.getElementById('hdr-actions');
+      if (menuBtn && hdr) hdr.appendChild(menuBtn);
+      // إخفاء صف التبويبات القديم لو فضل فاضي
+      const navRow = document.querySelector('header nav');
+      if (navRow && !navRow.children.length) { const wrap = navRow.parentElement; if (wrap) wrap.style.display = 'none'; }
+      daily.dataset.built = '1';
+      v32RefreshDrawerState();
+      if (window.lucide) lucide.createIcons();
+    }
+    function v32WireDrawer() {
+      const open = document.getElementById('btn-menu');
+      const close = document.getElementById('btn-menu-close');
+      const bd = document.getElementById('nav-drawer-backdrop');
+      const quick = document.getElementById('btn-add-device-quick');
+      if (open && !open.dataset.w32) { open.dataset.w32 = '1'; open.addEventListener('click', function () { v32OpenDrawer(true); }); }
+      if (close && !close.dataset.w32) { close.dataset.w32 = '1'; close.addEventListener('click', function () { v32OpenDrawer(false); }); }
+      if (bd && !bd.dataset.w32) { bd.dataset.w32 = '1'; bd.addEventListener('click', function () { v32OpenDrawer(false); }); }
+      if (quick && !quick.dataset.w32) { quick.dataset.w32 = '1'; quick.addEventListener('click', function () { switchTab('device-form'); document.getElementById('dev-orig-id').value = ''; }); }
+      const body = document.getElementById('nav-drawer-body');
+      if (body && !body.dataset.w32) {
+        body.dataset.w32 = '1';
+        body.addEventListener('click', function (e) {
+          const hit = e.target.closest ? e.target.closest('button, label') : null;
+          if (hit) setTimeout(function () { v32OpenDrawer(false); }, 120);
+        });
+      }
+      v32BuildDrawer();
+    }
+
+    /* ================= v31: المستخدمون + الهوية + كلمات المرور ================= */
+    function v31IsAdmin() { const s = lcSession(); return !!(s && s.role === 'admin'); }
+    function v31FmtDate(v) {
+      if (!v) return '';
+      try {
+        const d = new Date(v); if (isNaN(d.getTime())) return '';
+        return d.toLocaleDateString('ar-EG', { year: 'numeric', month: '2-digit', day: '2-digit' }) + ' — ' + d.toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' });
+      } catch (e) { return ''; }
+    }
+    function v31InitAdminUI(u) {
+      const admin = !!(u && u.role === 'admin');
+      ['btn-users-admin', 'btn-branding-admin'].forEach(function (id) {
+        const el = document.getElementById(id);
+        if (el) { el.classList.toggle('hidden', !admin); el.classList.toggle('inline-flex', admin); }
+      });
+      const mp = document.getElementById('btn-my-pass');
+      if (mp) { mp.classList.remove('hidden'); mp.classList.add('inline-flex'); }
+      const tm = document.getElementById('btn-team');
+      if (tm) { tm.classList.toggle('hidden', !admin); tm.classList.toggle('inline-flex', admin); }
+      const lab = document.getElementById('brand-logo-label');
+      if (lab) lab.title = admin ? 'اضغط لتغيير شعار المركز' : 'شعار المركز — التعديل للمسؤول فقط';
+    }
+
+    async function v31LoadUsers() {
+      const body = document.getElementById('users-tbody');
+      if (!body) return;
+      body.innerHTML = '<tr><td colspan="8" class="px-3 py-4 text-center text-slate-500">جارٍ التحميل...</td></tr>';
+      try {
+        const c = window.CMMS_CLOUD.client();
+        const r = await c.rpc('admin_users');
+        if (r.error) throw r.error;
+        const list = Array.isArray(r.data) ? r.data : [];
+        const me = (lcSession() || {}).user || '';
+        body.innerHTML = list.map(function (u) {
+          const isMe = String(u.username) === String(me);
+          return '<tr class="border-b border-slate-100">' +
+            '<td class="px-3 py-2 font-bold">' + escapeHtml(u.name || '-') + (isMe ? ' <span class="text-[10px] text-teal-700 font-extrabold">(أنت)</span>' : '') + '</td>' +
+            '<td class="px-3 py-2 font-mono text-[11px]" dir="ltr">' + escapeHtml(u.username || '-') + '</td>' +
+            '<td class="px-3 py-2">' + escapeHtml(u.dept ? deptLabel(u.dept) : 'كل الأقسام') + '</td>' +
+            '<td class="px-3 py-2">' + (u.role === 'admin'
+              ? '<span class="px-2 py-0.5 rounded-full bg-teal-100 text-teal-800 text-[10px] font-bold">مدير</span>'
+              : '<span class="px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 text-[10px] font-bold">مستخدم</span>') + '</td>' +
+            '<td class="px-3 py-2 text-[11px]">' + escapeHtml(v31FmtDate(u.created_at) || '-') + '</td>' +
+            '<td class="px-3 py-2 text-[11px]">' + (u.last_sign_in_at ? escapeHtml(v31FmtDate(u.last_sign_in_at)) : '<span class="text-slate-400">لم يسجل دخول بعد</span>') + '</td>' +
+            '<td class="px-3 py-2">' + (u.disabled
+              ? '<span class="px-2 py-0.5 rounded-full bg-rose-100 text-rose-700 text-[10px] font-bold">موقوف</span>'
+              : '<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 text-[10px] font-bold">نشط</span>') + '</td>' +
+            '<td class="px-3 py-2 whitespace-nowrap">' + (isMe ? '<span class="text-[11px] text-slate-400">—</span>' :
+              '<button onclick="v31ToggleUser(\'' + escapeAttr(u.id) + '\',' + (u.disabled ? 'false' : 'true') + ',\'' + escapeAttr(u.username || '') + '\')" class="px-2 py-1 rounded-lg text-[11px] font-bold ' +
+              (u.disabled ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-rose-50 text-rose-700 border border-rose-200') + '">' +
+              (u.disabled ? 'تفعيل' : 'إيقاف') + '</button>' +
+              '<button onclick="v31OpenReset(\'' + escapeAttr(u.id) + '\',\'' + escapeAttr(u.username || '') + '\')" class="mr-1 px-2 py-1 rounded-lg text-[11px] font-bold bg-slate-100 text-slate-800 border border-slate-200">كلمة مرور جديدة</button>') +
+            '</td></tr>';
+        }).join('') || '<tr><td colspan="8" class="px-3 py-4 text-center text-slate-500">مفيش مستخدمين.</td></tr>';
+      } catch (e) {
+        body.innerHTML = '<tr><td colspan="8" class="px-3 py-4 text-center text-rose-600">' + escapeHtml(e.message || 'تعذر تحميل المستخدمين') + '</td></tr>';
+      }
+    }
+    window.v31ToggleUser = async function (id, disable, username) {
+      try {
+        const c = window.CMMS_CLOUD.client();
+        const r = await c.rpc('set_user_disabled', { target: id, val: !!disable });
+        if (r.error) throw r.error;
+        try { if (window.__audit) window.__audit(disable ? 'user_disable' : 'user_enable', username, { disabled: !!disable }); } catch (e) {}
+        showToast(disable ? 'تم إيقاف الحساب — مش هيقدر يدخل' : 'تم تفعيل الحساب');
+        v31LoadUsers();
+      } catch (e) { showToast('تعذر تغيير حالة الحساب: ' + (e.message || ''), 'error'); }
+    };
+
+    let v31PassTarget = null;
+    window.v31OpenReset = function (id, username) {
+      if (!v31IsAdmin()) return showToast('ده للمسؤول فقط', 'error');
+      v31PassTarget = { id: id, username: username, self: false };
+      document.getElementById('pass-title').textContent = 'كلمة مرور جديدة لـ ' + username;
+      document.getElementById('pass-hint').textContent = 'اكتب كلمة مرور جديدة (٦ حروف على الأقل) وبلّغها للمستخدم بنفسك. مش هتتخزن ولا تتعرض في أي مكان.';
+      document.getElementById('pass-new').value = ''; document.getElementById('pass-new2').value = '';
+      openModal('modal-pass');
+    };
+    window.v31OpenSelfPass = function () {
+      v31PassTarget = { id: null, username: (lcSession() || {}).user || '', self: true };
+      document.getElementById('pass-title').textContent = 'تغيير كلمة المرور';
+      document.getElementById('pass-hint').textContent = 'كلمة المرور الجديدة لحسابك.';
+      document.getElementById('pass-new').value = ''; document.getElementById('pass-new2').value = '';
+      openModal('modal-pass');
+    };
+    async function v31SavePass() {
+      const p1 = document.getElementById('pass-new').value || '';
+      const p2 = document.getElementById('pass-new2').value || '';
+      if (p1.length < 6) return showToast('كلمة المرور ٦ حروف على الأقل', 'error');
+      if (p1 !== p2) return showToast('كلمتا المرور مش متطابقتين', 'error');
+      const t = v31PassTarget || {};
+      try {
+        const c = window.CMMS_CLOUD.client();
+        if (t.self) {
+          const r = await c.auth.updateUser({ password: p1 });
+          if (r.error) throw r.error;
+          showToast('تم تغيير كلمة المرور');
+        } else {
+          const r = await c.rpc('admin_reset_password', { target: t.id, newpass: p1 });
+          if (r.error) throw r.error;
+          showToast('تم تعيين كلمة مرور جديدة لـ ' + t.username);
+          try { if (window.__audit) window.__audit('password_reset', t.username, { by: (lcSession() || {}).user }); } catch (e) {}
+          v31LoadUsers();
+        }
+        closeModal('modal-pass');
+      } catch (e) { showToast('تعذر حفظ كلمة المرور: ' + (e.message || ''), 'error'); }
+    }
+
+    /* ---- هوية المركز ---- */
+    let v31BrandingDraft = null;
+    function v31ApplyBranding(b) {
+      if (!b) return;
+      try {
+        if (b.name) { const el = document.getElementById('brand-title'); if (el) el.textContent = b.name; }
+        if (b.sub) { const el = document.getElementById('brand-sub'); if (el) el.textContent = b.sub; }
+        if (b.logo) { hospitalLogoData = b.logo; try { localStorage.setItem(LOGO_STORAGE_KEY, b.logo); } catch (e) {} }
+        applyLogo();
+        if (b.name) document.title = b.name;
+      } catch (e) { console.warn('branding', e); }
+    }
+    async function v31LoadBranding() {
+      try {
+        const c = window.CMMS_CLOUD && window.CMMS_CLOUD.client();
+        if (!c) return;
+        const r = await c.from('config').select('data').eq('key', 'branding').maybeSingle();
+        if (r && r.data && r.data.data) v31ApplyBranding(r.data.data);
+      } catch (e) {}
+    }
+    function v31OpenBranding() {
+      if (!v31IsAdmin()) return showToast('تعديل هوية المركز للمسؤول فقط', 'error');
+      const t = document.getElementById('brand-title');
+      const sb = document.getElementById('brand-sub');
+      v31BrandingDraft = { name: t ? t.textContent.trim() : '', sub: sb ? sb.textContent.trim() : '', logo: hospitalLogoData || '' };
+      document.getElementById('branding-name').value = v31BrandingDraft.name;
+      document.getElementById('branding-sub').value = v31BrandingDraft.sub;
+      const pv = document.getElementById('branding-logo-preview');
+      if (pv) pv.innerHTML = v31BrandingDraft.logo ? '<img src="' + v31BrandingDraft.logo + '" class="w-full h-full object-contain" />' : '';
+      openModal('modal-branding');
+    }
+    async function v31SaveBranding() {
+      if (!v31IsAdmin()) return showToast('تعديل هوية المركز للمسؤول فقط', 'error');
+      const name = document.getElementById('branding-name').value.trim();
+      const sub = document.getElementById('branding-sub').value.trim();
+      const payload = { name: name, sub: sub, logo: (v31BrandingDraft && v31BrandingDraft.logo) || '', updatedAt: new Date().toISOString(), by: (lcSession() || {}).user || '' };
+      try {
+        const c = window.CMMS_CLOUD.client();
+        const r = await c.from('config').upsert({ key: 'branding', data: payload }, { onConflict: 'key' });
+        if (r.error) throw r.error;
+        v31ApplyBranding(payload);
+        try { if (window.__audit) window.__audit('branding_update', 'branding', { name: name }); } catch (e) {}
+        showToast('تم حفظ هوية المركز');
+        closeModal('modal-branding');
+      } catch (e) {
+        showToast('تعذر حفظ الهوية — التعديل للمسؤول فقط: ' + (e.message || ''), 'error');
+      }
+    }
+    // شاشة الدخول: قائمة الأجهزة الطبية تتفتح قبل تسجيل الدخول
+    (function () {
+      function wire() {
+        [...document.querySelectorAll('.team-public-toggle')].forEach(function (btn) {
+          if (btn.dataset.wired) return;
+          btn.dataset.wired = '1';
+          btn.addEventListener('click', function () {
+            const wrap = btn.parentElement;
+            const box = wrap ? wrap.querySelector('.team-public-list') : null;
+            const caret = btn.querySelector('.team-public-caret');
+            if (!box) return;
+            const open = box.classList.toggle('hidden') === false;
+            if (caret) caret.textContent = open ? 'إخفاء' : 'عرض الأسماء';
+            if (open) v31LoadPublicTeam();
+          });
+        });
+      }
+      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', wire);
+      else wire();
+    })();
+
+    function v31Wire() {
+      const on = function (id, ev, fn) { const el = document.getElementById(id); if (el && !el.dataset.w31) { el.dataset.w31 = '1'; el.addEventListener(ev, fn); } };
+      on('btn-users-admin', 'click', function () { openModal('modal-users'); v31LoadUsers(); });
+      on('btn-users-refresh', 'click', function () { v31LoadUsers(); });
+      on('btn-branding-admin', 'click', v31OpenBranding);
+      on('btn-my-pass', 'click', v31OpenSelfPass);
+      on('btn-team', 'click', v31OpenTeam);
+      on('btn-team-public', 'click', function () {
+        const box = document.getElementById('team-public-list');
+        const caret = document.getElementById('team-public-caret');
+        if (!box) return;
+        const open = box.classList.toggle('hidden') === false;
+        if (caret) caret.textContent = open ? 'إخفاء' : 'عرض الأسماء';
+        if (open) v31LoadPublicTeam();
+      });
+      on('btn-team-add', 'click', function () {
+        if (!v31IsAdmin()) return showToast('تعديل الفريق للمسؤول فقط', 'error');
+        const n = document.getElementById('team-new-name').value.trim();
+        const ph = document.getElementById('team-new-phone').value.trim();
+        if (!n) return showToast('اكتب الاسم', 'error');
+        v31Team = v31TeamData().slice(); v31Team.push({ name: n, phone: ph });
+        document.getElementById('team-new-name').value = ''; document.getElementById('team-new-phone').value = '';
+        v31RenderTeam();
+      });
+      on('btn-team-save', 'click', v31SaveTeam);
+      on('btn-save-pass', 'click', v31SavePass);
+      on('btn-save-branding', 'click', v31SaveBranding);
+      on('branding-logo-input', 'change', function (e) {
+        const f = e.target.files && e.target.files[0];
+        if (!f) return;
+        const rd = new FileReader();
+        rd.onload = function () {
+          if (!v31BrandingDraft) v31BrandingDraft = {};
+          v31BrandingDraft.logo = rd.result;
+          const pv = document.getElementById('branding-logo-preview');
+          if (pv) pv.innerHTML = '<img src="' + rd.result + '" class="w-full h-full object-contain" />';
+        };
+        rd.readAsDataURL(f);
+      });
+      on('branding-logo-reset', 'click', function () {
+        if (!v31BrandingDraft) v31BrandingDraft = {};
+        v31BrandingDraft.logo = '';
+        const pv = document.getElementById('branding-logo-preview');
+        if (pv) pv.innerHTML = '';
+      });
+    }
+
+    /* ================= v31: فريق هندسة الأجهزة الطبية ================= */
+    const V31_TEAM_DEFAULT = [
+      { name: 'أ. أميرة جمال', phone: '01206510244', title: 'رئيس قسم الأجهزة الطبية' },
+      { name: 'أ. محمد السيد', phone: '01204405612', title: '' },
+      { name: 'أحمد صفوت', phone: '01277923620', title: '' },
+      { name: 'أ. سعد صبحي', phone: '01272982169', title: '' },
+      { name: 'أ. عادل إبراهيم', phone: '01065691247', title: '' }
+    ];
+    let v31Team = null;
+    function v31TeamData() {
+      if (Array.isArray(v31Team) && v31Team.length) return v31Team;
+      return V31_TEAM_DEFAULT.map(function (m) { return { name: m.name, phone: m.phone, title: m.title || '' }; });
+    }
+    function v31RenderTeam() {
+      const box = document.getElementById('team-list');
+      if (!box) return;
+      const admin = v31IsAdmin();
+      const list = v31TeamData();
+      box.innerHTML = list.map(function (m, i) {
+        const titleHtml = m.title ? '<span class="block text-[10px] font-bold text-indigo-700">' + escapeHtml(m.title) + '</span>' : '';
+        if (!admin) {
+          return '<div class="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2">' +
+            '<span class="text-sm font-bold text-slate-900">' + escapeHtml(m.name) + titleHtml + '</span></div>';
+        }
+        return '<div class="flex flex-wrap items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-2 py-2">' +
+          '<span class="text-[11px] font-bold text-slate-400 w-5">' + (i + 1) + '</span>' +
+          '<input data-team-idx="' + i + '" data-team-field="name" value="' + escapeAttr(m.name) + '" class="flex-1 min-w-[100px] px-2 py-1.5 text-xs border border-slate-300 rounded-lg" />' +
+          '<input data-team-idx="' + i + '" data-team-field="phone" dir="ltr" value="' + escapeAttr(m.phone || '') + '" placeholder="رقم (لا يظهر)" class="w-28 px-2 py-1.5 text-xs border border-slate-300 rounded-lg" />' +
+          '<input data-team-idx="' + i + '" data-team-field="title" value="' + escapeAttr(m.title || '') + '" placeholder="الصفة (اختياري)" class="w-32 px-2 py-1.5 text-xs border border-slate-300 rounded-lg" />' +
+          '<button onclick="v31TeamMove(' + i + ',-1)" class="px-2 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-bold" title="لأعلى">↑</button>' +
+          '<button onclick="v31TeamMove(' + i + ',1)" class="px-2 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-bold" title="لأسفل">↓</button>' +
+          '<button onclick="v31TeamRemove(' + i + ')" class="px-2 py-1 rounded-lg bg-rose-50 text-rose-700 text-xs font-bold" title="حذف">✕</button>' +
+          '</div>';
+      }).join('') || '<div class="text-xs text-slate-500">القائمة فاضية.</div>';
+      const box2 = document.getElementById('team-admin-box');
+      if (box2) box2.classList.toggle('hidden', !admin);
+    }
+    window.v31TeamMove = function (i, dir) {
+      if (!v31IsAdmin()) return;
+      const list = v31TeamData().slice();
+      const j = i + dir;
+      if (j < 0 || j >= list.length) return;
+      const tmp = list[i]; list[i] = list[j]; list[j] = tmp;
+      v31Team = list; v31RenderTeam();
+    };
+    window.v31TeamRemove = function (i) {
+      if (!v31IsAdmin()) return;
+      const list = v31TeamData().slice();
+      list.splice(i, 1);
+      v31Team = list; v31RenderTeam();
+    };
+    async function v31LoadTeam() {
+      try {
+        const c = window.CMMS_CLOUD && window.CMMS_CLOUD.client();
+        if (!c) return;
+        const r = await c.from('config').select('data').eq('key', 'team').maybeSingle();
+        if (r && r.data && r.data.data && Array.isArray(r.data.data.members) && r.data.data.members.length) {
+          v31Team = r.data.data.members.map(function (m) { return { name: String(m.name || ''), phone: String(m.phone || ''), title: String(m.title || '') }; });
+        }
+      } catch (e) {}
+    }
+    async function v31SaveTeam() {
+      if (!v31IsAdmin()) return showToast('تعديل الفريق للمسؤول فقط', 'error');
+      const inputs = [...document.querySelectorAll('[data-team-idx]')];
+      const map = {};
+      inputs.forEach(function (el) {
+        const i = Number(el.dataset.teamIdx);
+        if (!map[i]) map[i] = { name: '', phone: '', title: '' };
+        map[i][el.dataset.teamField] = el.value.trim();
+      });
+      const members = Object.keys(map).map(function (k) { return map[k]; })
+        .filter(function (m) { return m.name; });
+      try {
+        const c = window.CMMS_CLOUD.client();
+        const showPhones = !!(document.getElementById('team-show-phones') || {}).checked;
+        const r = await c.from('config').upsert({ key: 'team', data: { members: members, showPhones: showPhones, updatedAt: new Date().toISOString(), by: (lcSession() || {}).user || '' } }, { onConflict: 'key' });
+        if (r.error) throw r.error;
+        v31Team = members;
+        v31RenderTeam();
+        try { if (window.__audit) window.__audit('team_update', 'team', { count: members.length }); } catch (e) {}
+        showToast('تم حفظ قائمة الفريق');
+      } catch (e) { showToast('تعذر الحفظ — التعديل للمسؤول فقط: ' + (e.message || ''), 'error'); }
+    }
+    async function v31LoadPublicTeam() {
+      const boxes = [...document.querySelectorAll('.team-public-list')];
+      if (!boxes.length) return;
+      let list = null;
+      try {
+        const c = window.CMMS_CLOUD && window.CMMS_CLOUD.client();
+        if (c) {
+          const r = await c.rpc('public_team');
+          if (!r.error && Array.isArray(r.data)) list = r.data;
+        }
+      } catch (e) {}
+      if (!list || !list.length) list = V31_TEAM_DEFAULT.map(function (m) { return { name: m.name }; });
+      // الأسماء فقط — بدون أي أرقام تليفونات
+      const html = list.map(function (m) {
+        const t = m.title ? '<span class="block text-[10px] font-bold text-indigo-700">' + escapeHtml(m.title) + '</span>' : '';
+        return '<div class="rounded-lg bg-white border border-indigo-100 px-2.5 py-1.5"><span class="text-[12px] font-bold text-slate-800">' + escapeHtml(m.name) + t + '</span></div>';
+      }).join('');
+      boxes.forEach(function (box) { box.innerHTML = html; });
+    }
+    function v31OpenTeam() {
+      v31RenderTeam();
+      try {
+        const c = window.CMMS_CLOUD && window.CMMS_CLOUD.client();
+        if (c) c.from('config').select('data').eq('key', 'team').maybeSingle().then(function (r) {
+          const cb = document.getElementById('team-show-phones');
+          if (cb && r && r.data && r.data.data) cb.checked = r.data.data.showPhones === true;
+        });
+      } catch (e) {}
+      openModal('modal-team');
+    }
+
     /* ================= v23: التنبيهات ================= */
     function v23Alerts() {
-      const D = getScopedDevices();
+      const D = getScopedDevices().filter(function (d) { return !isDecom(d); });
       const out = [];
       const today = new Date(); today.setHours(0, 0, 0, 0);
       const diff = function (v) { const t = new Date(v); if (isNaN(t)) return null; return Math.round((t.setHours(0, 0, 0, 0) - today.getTime()) / 86400000); };
@@ -5752,7 +6580,7 @@ INVENTORY_SEED.forEach(function (d) {
       normalizeTempSlots();
       const tIso = todayISO();
       const elapsedNow = tempSlotsElapsedToday();
-      (coldChainDevices() || []).forEach(function (d) {
+      (coldChainDevices() || []).filter(function (d) { return !isDecom(d); }).forEach(function (d) {
         const slotMap = tempSlotsForDay(d.id, tIso);
         const miss = elapsedNow.filter(function (sl) { return !slotMap[sl]; });
         if (miss.length) {
@@ -5822,7 +6650,7 @@ INVENTORY_SEED.forEach(function (d) {
 
     /* ================= v23: التقارير ================= */
     function v23ReportMaintenance() {
-      const D = getScopedDevices();
+      const D = getScopedDevices().filter(function (d) { return !isDecom(d); });
       const wo = state.workOrders || [];
       const rows = D.filter(function (d) { return wo.some(function (w) { return w.deviceId === d.id; }) || d.lastPpm; }).map(function (d) {
         const mine = wo.filter(function (w) { return w.deviceId === d.id; });
@@ -5838,7 +6666,7 @@ INVENTORY_SEED.forEach(function (d) {
     }
 
     function v23ReportCalibration() {
-      const D = getScopedDevices();
+      const D = getScopedDevices().filter(function (d) { return !isDecom(d); });
       const rows = D.map(function (d) {
         return '<tr><td>' + escapeHtml(d.name) + '</td><td>' + escapeHtml(d.id) + '</td><td>' + escapeHtml(d.dept) + '</td><td>' + escapeHtml(d.calCompany || '-') + '</td><td>' + escapeHtml(d.calDate || '-') + '</td><td>' + escapeHtml(d.calNext || '-') + '</td><td>' + escapeHtml(d.calStatus || '-') + '</td></tr>';
       }).join('');
@@ -5856,23 +6684,24 @@ INVENTORY_SEED.forEach(function (d) {
       const depts = uniqueClean(D.map(function (d) { return d.dept; }).filter(Boolean));
       const rows = depts.map(function (dp) {
         const inD = D.filter(function (d) { return normAr(d.dept) === normAr(dp); });
-        const w = inD.filter(function (d) { return normAr(d.status) === normAr('يعمل'); }).length;
-        const b = inD.filter(function (d) { return normAr(d.status).indexOf('لا يعمل') !== -1; }).length;
-        const m = inD.filter(function (d) { return normAr(d.status).indexOf('تحت الصيان') !== -1; }).length;
-        const c = inD.filter(function (d) { return d.critical; }).length;
-        return '<tr><td>' + escapeHtml(dp) + '</td><td>' + inD.length + '</td><td>' + w + '</td><td>' + b + '</td><td>' + m + '</td><td>' + c + '</td></tr>';
+        const w = inD.filter(function (d) { return !isDecom(d) && normAr(d.status) === normAr('يعمل'); }).length;
+        const b = inD.filter(function (d) { return !isDecom(d) && normAr(d.status).indexOf('لا يعمل') !== -1; }).length;
+        const m = inD.filter(function (d) { return !isDecom(d) && normAr(d.status).indexOf('تحت الصيان') !== -1; }).length;
+        const c = inD.filter(function (d) { return d.critical && !isDecom(d); }).length;
+        const dc = inD.filter(isDecom).length;
+        return '<tr><td>' + escapeHtml(dp) + '</td><td>' + inD.length + '</td><td>' + w + '</td><td>' + b + '</td><td>' + m + '</td><td>' + c + '</td><td>' + dc + '</td></tr>';
       }).join('');
       const html = getUnifiedPrintHeaderHTML() +
         '<h1 style="font-size:13px;font-weight:800;text-align:center;margin:4px 0;">ملخص حالة الأجهزة حسب القسم</h1>' +
         '<table style="width:100%;border-collapse:collapse;font-size:10px;"><thead><tr style="background:#e2e8f0">' +
-        '<th style="border:1px solid #000;padding:4px;">القسم</th><th style="border:1px solid #000;padding:4px;">الإجمالي</th><th style="border:1px solid #000;padding:4px;">يعمل</th><th style="border:1px solid #000;padding:4px;">لا يعمل</th><th style="border:1px solid #000;padding:4px;">تحت الصيانة</th><th style="border:1px solid #000;padding:4px;">حرج</th>' +
+        '<th style="border:1px solid #000;padding:4px;">القسم</th><th style="border:1px solid #000;padding:4px;">الإجمالي</th><th style="border:1px solid #000;padding:4px;">يعمل</th><th style="border:1px solid #000;padding:4px;">لا يعمل</th><th style="border:1px solid #000;padding:4px;">تحت الصيانة</th><th style="border:1px solid #000;padding:4px;">حرج</th><th style="border:1px solid #000;padding:4px;">مكهّن</th>' +
         '</tr></thead><tbody>' + rows + '</tbody></table>' +
         '<div style="text-align:center;font-size:9px;margin-top:8px;border-top:1px solid #000;padding-top:4px;">Design By Adel Ibrahim — Regional Blood Transfusion Center - Alexandria</div>';
       showA4Preview('ملخص حالة الأجهزة', html);
     }
 
     function v24FilterCount() {
-      const ids = ['filter-search', 'filter-dept', 'filter-name', 'filter-brand', 'filter-building', 'filter-country', 'filter-status', 'filter-critical', 'filter-role', 'filter-contract', 'filter-warranty', 'filter-cal', 'filter-ppm-group', 'filter-vendor', 'filter-ppm-owner'];
+      const ids = ['filter-search', 'filter-dept', 'filter-name', 'filter-brand', 'filter-building', 'filter-country', 'filter-status', 'filter-critical', 'filter-role', 'filter-contract', 'filter-warranty', 'filter-cal', 'filter-ppm-group', 'filter-vendor', 'filter-ppm-owner', 'filter-decom'];
       let n = 0;
       ids.forEach(function (id) { const el = document.getElementById(id); if (el && String(el.value || '').trim()) n++; });
       const badge = document.getElementById('filters-count');
@@ -5953,8 +6782,18 @@ INVENTORY_SEED.forEach(function (d) {
         return false;
       };
       const loose = function (s, prefix) { return stripAlWord(normAr(s).replace(prefix || /$^/, '')); };
-      const D = state.devices || [];
-      if (!D.length) return 'مفيش أجهزة مسجلة لسه. استورد ملف الإكسل أو ضيف جهاز من «إضافة / تعديل جهاز» وأنا أجاوب بعده.';
+      const D = (state.devices || []).filter(function (d) { return !isDecom(d); });
+      if (!(state.devices || []).length) return 'مفيش أجهزة مسجلة لسه. استورد ملف الإكسل أو ضيف جهاز من «إضافة / تعديل جهاز» وأنا أجاوب بعده.';
+
+      /* ---------- التكهين ---------- */
+      if (has('تكهين', 'مكهنه', 'مكهّن', 'مكهنة', 'مكهّنة', 'اتكهنت', 'خرده', 'خردة')) {
+        const all = getScopedDevices();
+        const dc = all.filter(isDecom);
+        return 'الأجهزة المكهّنة: <b>' + dc.length + '</b> من ' + all.length + ' في السجل.' +
+          (dc.length ? '<ul class="list-disc pr-4">' + dc.slice(0, 10).map(function (d) {
+            return '<li class="py-0.5">' + escapeHtml(d.name) + ' — ' + escapeHtml(d.id) + ' — ' + escapeHtml(d.decomDate || 'بدون تاريخ') + (d.decomReason ? ' — ' + escapeHtml(d.decomReason) : '') + '</li>';
+          }).join('') + '</ul>' + (dc.length > 10 ? '<div class="text-[11px] text-slate-500 mt-1">وفي ' + (dc.length - 10) + ' كمان.</div>' : '') : '<br>مفيش أجهزة مكهّنة.');
+      }
 
       const now = new Date(); now.setHours(0, 0, 0, 0);
       const dayDiff = function (v) { const t = new Date(v); if (isNaN(t)) return null; return Math.round((t.setHours(0, 0, 0, 0) - now.getTime()) / 86400000); };
@@ -6561,6 +7400,20 @@ INVENTORY_SEED.forEach(function (d) {
 
     document.addEventListener('DOMContentLoaded', function () {
       try { document.getElementById('temp-form')?.addEventListener('submit', addTempReading); } catch (e) {}
+      try {
+        const dcEl = document.getElementById('dev-decom');
+        if (dcEl && !dcEl.dataset.wired) {
+          dcEl.dataset.wired = '1';
+          dcEl.addEventListener('change', function () {
+            const box = document.getElementById('dev-decom-fields');
+            if (box) box.classList.toggle('hidden', !dcEl.checked);
+            if (dcEl.checked) {
+              const dt = document.getElementById('dev-decom-date');
+              if (dt && !dt.value) dt.value = todayYmd();
+            }
+          });
+        }
+      } catch (e) {}
       try {
         document.getElementById('btn-save-slot-times')?.addEventListener('click', function () {
           setTempSlotTimes([document.getElementById('temp-slot-1').value, document.getElementById('temp-slot-2').value, document.getElementById('temp-slot-3').value]);
