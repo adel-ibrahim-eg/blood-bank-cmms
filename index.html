@@ -316,6 +316,9 @@
 
     <!-- Navigation Tabs -->
     <div class="max-w-[1440px] mx-auto px-4 pb-2.5 overflow-x-auto">
+      <button data-tab="forms" class="nav-tab inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-sm font-semibold text-slate-600 hover:bg-slate-100 transition">
+        <i data-lucide="file-text" class="w-4 h-4"></i> النماذج
+      </button>
       <nav class="flex items-center gap-2 min-w-max">
         <button data-tab="dashboard" class="nav-tab tab-active inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-sm font-semibold transition">
           <i data-lucide="layout-dashboard" class="w-4 h-4"></i>
@@ -458,6 +461,23 @@
     </section>
 
     <!-- TAB 2: FULL INVENTORY PAGE (ALL EXCEL COLUMNS + ALL FILTERS + ADD DEVICE BUTTON) -->
+    <section id="tab-forms" class="tab-panel hidden space-y-4">
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+        <h2 class="text-lg font-extrabold text-slate-900">النماذج</h2>
+        <p class="text-[12px] text-slate-500 mt-1">اختر النموذج، حدّد الجهاز فتتعبأ بياناته وحدها، املأ الحقول ثم احفظ أو اطبع A4.</p>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 mt-3">
+<button type="button" onclick="v34Open('fault')" class="flex flex-col items-start gap-1 rounded-xl border border-slate-200 bg-slate-50 hover:border-teal-400 hover:bg-teal-50 px-3 py-2.5 text-right"><span class="text-[13px] font-extrabold text-slate-800">إبلاغ عن عطل</span><span class="text-[10px] text-slate-500">001/05</span></button><button type="button" onclick="v34Open('pm')" class="flex flex-col items-start gap-1 rounded-xl border border-slate-200 bg-slate-50 hover:border-teal-400 hover:bg-teal-50 px-3 py-2.5 text-right"><span class="text-[13px] font-extrabold text-slate-800">صيانة وقائية</span><span class="text-[10px] text-slate-500">025/01</span></button><button type="button" onclick="v34Open('install')" class="flex flex-col items-start gap-1 rounded-xl border border-slate-200 bg-slate-50 hover:border-teal-400 hover:bg-teal-50 px-3 py-2.5 text-right"><span class="text-[13px] font-extrabold text-slate-800">تركيب جهاز</span><span class="text-[10px] text-slate-500">006/02</span></button><button type="button" onclick="v34Open('repair')" class="flex flex-col items-start gap-1 rounded-xl border border-slate-200 bg-slate-50 hover:border-teal-400 hover:bg-teal-50 px-3 py-2.5 text-right"><span class="text-[13px] font-extrabold text-slate-800">تقرير إصلاح</span><span class="text-[10px] text-slate-500">005/02</span></button><button type="button" onclick="v34Open('receipt')" class="flex flex-col items-start gap-1 rounded-xl border border-slate-200 bg-slate-50 hover:border-teal-400 hover:bg-teal-50 px-3 py-2.5 text-right"><span class="text-[13px] font-extrabold text-slate-800">إيصال استلام</span><span class="text-[10px] text-slate-500">007/04</span></button><button type="button" onclick="v34Open('exitpermit')" class="flex flex-col items-start gap-1 rounded-xl border border-slate-200 bg-slate-50 hover:border-teal-400 hover:bg-teal-50 px-3 py-2.5 text-right"><span class="text-[13px] font-extrabold text-slate-800">تصريح خروج</span><span class="text-[10px] text-slate-500">008/04</span></button><button type="button" onclick="v34Open('separation')" class="flex flex-col items-start gap-1 rounded-xl border border-slate-200 bg-slate-50 hover:border-teal-400 hover:bg-teal-50 px-3 py-2.5 text-right"><span class="text-[13px] font-extrabold text-slate-800">إعلام بفصل</span><span class="text-[10px] text-slate-500">009/02</span></button><button type="button" onclick="v34Open('pmcal')" class="flex flex-col items-start gap-1 rounded-xl border border-slate-200 bg-slate-50 hover:border-teal-400 hover:bg-teal-50 px-3 py-2.5 text-right"><span class="text-[13px] font-extrabold text-slate-800">جدول الصيانة والمعايرة</span><span class="text-[10px] text-slate-500">013/02</span></button><button type="button" onclick="v34Open('round')" class="flex flex-col items-start gap-1 rounded-xl border border-slate-200 bg-slate-50 hover:border-teal-400 hover:bg-teal-50 px-3 py-2.5 text-right"><span class="text-[13px] font-extrabold text-slate-800">المرور الدوري</span><span class="text-[10px] text-slate-500">020/02</span></button><button type="button" onclick="v34Open('roundReport')" class="flex flex-col items-start gap-1 rounded-xl border border-slate-200 bg-slate-50 hover:border-teal-400 hover:bg-teal-50 px-3 py-2.5 text-right"><span class="text-[13px] font-extrabold text-slate-800">تقرير مرور</span><span class="text-[10px] text-slate-500">027/03</span></button><button type="button" onclick="v34Open('alarmCheck')" class="flex flex-col items-start gap-1 rounded-xl border border-slate-200 bg-slate-50 hover:border-teal-400 hover:bg-teal-50 px-3 py-2.5 text-right"><span class="text-[13px] font-extrabold text-slate-800">فحص الإنذارات</span><span class="text-[10px] text-slate-500">035/02</span></button><button type="button" onclick="v34Open('alarms')" class="flex flex-col items-start gap-1 rounded-xl border border-slate-200 bg-slate-50 hover:border-teal-400 hover:bg-teal-50 px-3 py-2.5 text-right"><span class="text-[13px] font-extrabold text-slate-800">سجل الإنذارات</span><span class="text-[10px] text-slate-500">036/01</span></button><button type="button" onclick="v34Open('inventory')" class="flex flex-col items-start gap-1 rounded-xl border border-slate-200 bg-slate-50 hover:border-teal-400 hover:bg-teal-50 px-3 py-2.5 text-right"><span class="text-[13px] font-extrabold text-slate-800">سجل حصر الأجهزة</span><span class="text-[10px] text-slate-500">003/03</span></button><button type="button" onclick="v34Open('handover')" class="flex flex-col items-start gap-1 rounded-xl border border-slate-200 bg-slate-50 hover:border-teal-400 hover:bg-teal-50 px-3 py-2.5 text-right"><span class="text-[13px] font-extrabold text-slate-800">محضر تركيب وتشغيل وتدريب</span><span class="text-[10px] text-slate-500">استلام جهاز</span></button>
+        </div>
+      </div>
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+        <div class="flex items-center justify-between mb-2">
+          <h3 class="text-sm font-extrabold text-slate-900">النماذج المحفوظة</h3>
+          <button type="button" onclick="v34RenderList()" class="px-3 py-1.5 rounded-lg bg-slate-100 text-xs font-bold">تحديث</button>
+        </div>
+        <div id="f34-list"></div>
+      </div>
+    </section>
+
     <section id="tab-devices" class="tab-panel hidden space-y-4">
       <div id="v32-chip-host" class="px-1"></div>
       <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-3">
@@ -1458,6 +1478,7 @@
         <button data-div="photos" class="div-tab px-3.5 py-3 whitespace-nowrap text-slate-600 hover:bg-slate-50">📷 صور الجهاز (أمامية + سيريال)</button>
         <button data-div="docs" class="div-tab px-3.5 py-3 whitespace-nowrap text-slate-600 hover:bg-slate-50">📄 المستندات الرسمية (6 PDF)</button>
         <button data-div="2" class="div-tab px-3.5 py-3 whitespace-nowrap text-slate-600 hover:bg-slate-50">2. الكتالوجات والـ SOP</button>
+        <button data-div="forms" class="div-tab px-3.5 py-3 whitespace-nowrap text-slate-600 hover:bg-slate-50">📝 النماذج الرسمية</button>
         <button data-div="4" class="div-tab px-3.5 py-3 whitespace-nowrap text-slate-600 hover:bg-slate-50">3. سجل الأعطال CM</button>
         <button data-div="6" class="div-tab px-3.5 py-3 whitespace-nowrap text-slate-600 hover:bg-slate-50">4. العقود والضمان</button>
       </div>
@@ -1535,6 +1556,20 @@
   </div>
 
   <!-- MODAL: CONFIRM DELETE -->
+  <div id="modal-f34" class="fixed inset-0 z-[260] hidden items-center justify-center p-2 sm:p-4 modal-backdrop no-print">
+    <div class="bg-white rounded-2xl shadow-xl w-full max-w-3xl max-h-[92vh] flex flex-col">
+      <div class="flex items-center justify-between gap-2 p-3 border-b border-slate-200">
+        <h3 id="f34-title" class="text-sm font-extrabold text-slate-900"></h3>
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="v34Save()" class="px-3 py-1.5 rounded-lg bg-teal-700 text-white text-xs font-bold">حفظ</button>
+          <button type="button" onclick="v34Print()" class="px-3 py-1.5 rounded-lg bg-slate-800 text-white text-xs font-bold">طباعة</button>
+          <button type="button" data-close="modal-f34" class="px-3 py-1.5 rounded-lg border border-slate-300 text-slate-700 text-xs font-bold">إغلاق</button>
+        </div>
+      </div>
+      <div id="f34-body" class="p-3 overflow-auto space-y-3"></div>
+    </div>
+  </div>
+
   <div id="modal-users" class="fixed inset-0 z-50 hidden items-center justify-center p-4 modal-backdrop no-print">
     <div class="bg-white rounded-2xl shadow-xl w-full max-w-5xl max-h-[90vh] flex flex-col">
       <div class="flex items-center justify-between gap-2 p-4 border-b border-slate-200">
@@ -2739,6 +2774,7 @@ INVENTORY_SEED.forEach(function (d) {
       if (tab === 'assistant') initAssistant();
       if (tab === 'admin') v23RenderAdmin();
       if (tab === 'temp') renderTemp();
+      if (tab === 'forms') v34RenderList();
       if (window.lucide) lucide.createIcons();
     }
 
@@ -4487,6 +4523,38 @@ INVENTORY_SEED.forEach(function (d) {
 
       const body = document.getElementById('file-modal-body');
 
+      if (activeDivider === 'forms') {
+        body.innerHTML = '<div class="text-center text-slate-500 text-xs py-6">جارٍ تحميل النماذج…</div>';
+        try {
+          const c = window.CMMS_CLOUD.client();
+          const r = await c.from('forms').select('id,kind,form_no,data,created_at').eq('device_id', dev.id).order('created_at', { ascending: false }).limit(100);
+          if (r.error) throw r.error;
+          const rows = r.data || [];
+          window.__v34DevRows = rows;
+          const kinds = Object.keys(V34_SPECS);
+          body.innerHTML =
+            '<div class="flex flex-wrap gap-2 mb-3">' +
+            '<button type="button" onclick="v34NewForDevice(\'' + escapeAttr(dev.id) + '\')" class="px-3 py-2 rounded-xl bg-teal-700 text-white text-xs font-bold">+ نموذج جديد للجهاز</button>' +
+            '</div>' +
+            (rows.length ? '<div class="space-y-2">' + rows.map(function (fr) {
+              const spec = V34_SPECS[fr.kind] || { title: fr.kind, no: fr.form_no || '' };
+              const hh = (fr.data && fr.data.header) || {};
+              const when = fr.created_at ? new Date(fr.created_at).toLocaleString('ar-EG', { dateStyle: 'short', timeStyle: 'short' }) : '';
+              return '<div class="flex flex-wrap items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 py-2">' +
+                '<div class="flex-1 min-w-[140px]"><div class="text-[13px] font-extrabold text-slate-800">' + escapeHtml(spec.title) + '</div>' +
+                '<div class="text-[11px] text-slate-500">' + escapeHtml(spec.no || '') + ' · ' + escapeHtml(hh.date || '') + ' · ' + escapeHtml(when) + '</div></div>' +
+                '<button type="button" onclick="v34OpenDevForm(\'' + escapeAttr(fr.id) + '\')" class="px-2.5 py-1.5 rounded-lg bg-slate-100 text-slate-800 text-[11px] font-bold">فتح</button>' +
+                '<button type="button" onclick="v34PrintDevForm(\'' + escapeAttr(fr.id) + '\')" class="px-2.5 py-1.5 rounded-lg bg-teal-700 text-white text-[11px] font-bold">طباعة</button>' +
+                '</div>';
+            }).join('') + '</div>'
+              : '<p class="text-xs text-slate-500 text-center py-6 bg-slate-50 rounded-xl border border-dashed border-slate-300">لا توجد نماذج محفوظة لهذا الجهاز بعد. اضغط «نموذج جديد للجهاز».</p>');
+        } catch (e) {
+          body.innerHTML = '<div class="text-center text-rose-600 text-xs py-6">' + escapeHtml(e.message || 'تعذر تحميل النماذج') + '</div>';
+        }
+        if (window.lucide) lucide.createIcons();
+        return;
+      }
+
       if (activeDivider === 'photos') {
         const files = await getDeviceFiles(dev.id);
         const front = files.slots?.photo_front;
@@ -6040,7 +6108,7 @@ INVENTORY_SEED.forEach(function (d) {
     };
 
     /* ================= v32: القائمة الجانبية ================= */
-    const V32_DRAWER_ORDER = ['devices', 'device-form', 'critical', 'temp', 'cm', 'ppm', 'calibration', 'training', 'dashboard'];
+    const V32_DRAWER_ORDER = ['devices', 'device-form', 'critical', 'temp', 'forms', 'cm', 'ppm', 'calibration', 'training', 'dashboard'];
     const V32_HELP_ORDER = ['assistant', 'guide'];
     /* ===== v32: KPI tiles -> filtered list, filter chip, maintenance entry ===== */
     const V32_FILTER_IDS = ['filter-search','filter-dept','filter-name','filter-brand','filter-building','filter-country','filter-status','filter-critical','filter-role','filter-contract','filter-warranty','filter-cal','filter-ppm-group','filter-vendor','filter-ppm-owner'];
@@ -6151,6 +6219,698 @@ INVENTORY_SEED.forEach(function (d) {
         el.textContent = list.filter(function (d) { return d.status === 'تحت الصيانة'; }).length;
       } catch (e) {}
     }
+
+/* ===================== v34: النماذج (Forms) ===================== */
+const V34_CENTER = 'المركز الإقليمي لخدمات نقل الدم بالإسكندرية';
+
+const V34_FAULT_TYPES = [
+  'الجهاز لا يعمل مطلقاً', 'الجهاز لا يعمل بنفس الكفاءة السابقة', 'الجهاز أحياناً يعمل وأحياناً لا يعمل',
+  'الجهاز يعطى صوت عالى عند التشغيل', 'الجهاز يعطى نتائج غير دقيقة', 'يوجد جزء مفقود من الجهاز',
+  'يوجد كسر بالجهاز', 'الجهاز يحتاج إلى مستلزمات تشغيل', 'عطل فى البرنامج الخاص بالجهاز', 'أعطال أخرى'
+];
+
+const V34_SPECS = {
+  fault: {
+    title: 'نموذج إبلاغ عن عطل', no: 'F/NBTS/BED/001/05', eff: '01/10/2010',
+    header: ['dept', 'center', 'name', 'model', 'code', 'serial', 'date'],
+    fields: [
+      { k: 'faultTypes', t: 'checks', label: 'نوع العطل', opts: V34_FAULT_TYPES, cols: 2 },
+      { k: 'faultDetail', t: 'area', label: 'نوع العطل بالتفصيل / التعليق', rows: 3 },
+      { k: 'actionTaken', t: 'area', label: 'ما تم عمله', rows: 3 }
+    ],
+    sigs: [['editor', 'محرر النموذج'], ['receiver', 'مستلم النموذج'], ['manager', 'مدير المركز / رئيس القسم']]
+  },
+  pm: {
+    title: 'تقرير صيانة وقائية', no: 'F/NBTS/BED/025/01', eff: '01/01/2016',
+    header: ['dept', 'center', 'name', 'model', 'code', 'serial', 'date'],
+    fields: [
+      { k: 'pmType', t: 'select', label: 'نوع الصيانة', opts: ['صيانة دورية أسبوعية', 'صيانة دورية شهرية', 'صيانة دورية كل شهرين', 'صيانة دورية كل 3 شهور', 'صيانة دورية كل 6 شهور', 'صيانة دورية سنوية', 'صيانة دورية أخرى'] },
+      { k: 'steps', t: 'area', label: 'خطوات الصيانة', rows: 4 },
+      { k: 'notDone', t: 'area', label: 'الصيانة لم تتم / الأسباب', rows: 3 }
+    ],
+    sigs: [['tech', 'القائم بالصيانة من الهندسة الطبية'], ['dept', 'المسئول من القسم']]
+  },
+  install: {
+    title: 'استمارة تسجيل تركيب جهاز', no: 'F/NBTS/BED/006/02', eff: '15/09/2009',
+    header: ['center', 'name', 'model', 'serial', 'vendor', 'country', 'date'],
+    fields: [
+      { k: 'place', t: 'group', label: 'المكان', fields: [
+        { k: 'dept', label: 'القسم' }, { k: 'floor', label: 'الدور' }, { k: 'lab', label: 'المعمل' }] },
+      { k: 'supplier', t: 'group', label: 'المورد', fields: [
+        { k: 'name', label: 'الاسم' }, { k: 'phone', label: 'التليفون' }, { k: 'fax', label: 'فاكس' }] },
+      { k: 'agent', t: 'group', label: 'الوكيل', fields: [
+        { k: 'name', label: 'الاسم' }, { k: 'phone', label: 'التليفون' }, { k: 'fax', label: 'فاكس' }] },
+      { k: 'warranty', t: 'text', label: 'فترة الضمان' },
+      { k: 'teamUse', t: 'rows', label: 'الفريق المدرب على استخدام الجهاز', cols: [{ k: 'name', label: 'الاسم' }, { k: 'job', label: 'الوظيفة' }], min: 2 },
+      { k: 'teamPm', t: 'rows', label: 'الفريق المدرب على الصيانة الوقائية للجهاز', cols: [{ k: 'name', label: 'الاسم' }, { k: 'job', label: 'الوظيفة' }], min: 2 },
+      { k: 'catalogs', t: 'rows', label: 'الكاتالوجات المستلمة', cols: [{ k: 'type', label: 'النوع' }, { k: 'qty', label: 'العدد' }], min: 2 },
+      { k: 'accessories', t: 'rows', label: 'الملحقات المستلمة', cols: [{ k: 'type', label: 'النوع' }, { k: 'qty', label: 'العدد' }], min: 2 },
+      { k: 'spares', t: 'rows', label: 'قطع الغيار المستلمة', cols: [{ k: 'type', label: 'النوع' }, { k: 'qty', label: 'العدد' }], min: 2 },
+      { k: 'notes', t: 'area', label: 'ملاحظات هامة', rows: 3 }
+    ],
+    sigs: [['head', 'رئيس القسم']]
+  },
+  repair: {
+    title: 'تقرير إصلاح جهاز', no: 'F/NBTS/BED/005/02', eff: '15/09/2009',
+    header: ['center', 'name', 'model', 'code', 'serial', 'faultDate', 'repairDate'],
+    fields: [
+      { k: 'fault', t: 'area', label: 'العطل', rows: 4 },
+      { k: 'repaired', t: 'area', label: 'ما تم إصلاحه', rows: 4 }
+    ],
+    sigs: [['doer', 'القائم بالعمل'], ['head', 'رئيس القسم']]
+  },
+  receipt: {
+    title: 'إيصال استلام جهاز (للإصلاح والإعادة)', no: 'F/NBTS/BED/007/04', eff: '01/07/2013',
+    header: ['date', 'receiver', 'from', 'dept'],
+    fields: [
+      { k: 'items', t: 'rows', label: 'الأجهزة المستلمة', cols: [{ k: 'name', label: 'اسم الجهاز' }, { k: 'model', label: 'الموديل' }, { k: 'serial', label: 'الرقم المسلسل' }, { k: 'dept', label: 'القسم' }, { k: 'notes', label: 'ملاحظات / ملحقات' }], min: 1, devicePick: true }
+    ],
+    sigs: [['receiver', 'توقيع المستلم']]
+  },
+  exitpermit: {
+    title: 'تصريح خروج جهاز (للإصلاح والإعادة)', no: 'F/NBTS/BED/008/04', eff: '01/01/2013',
+    header: ['date', 'receiver', 'from'],
+    fields: [
+      { k: 'items', t: 'rows', label: 'الأجهزة الخارجة', cols: [{ k: 'name', label: 'اسم الجهاز' }, { k: 'model', label: 'الموديل' }, { k: 'serial', label: 'الرقم المسلسل' }, { k: 'dept', label: 'القسم' }, { k: 'notes', label: 'ملاحظات / ملحقات' }], min: 1, devicePick: true }
+    ],
+    sigs: [['head', 'رئيس القسم']]
+  },
+  separation: {
+    title: 'إعلام بفصل جهاز', no: 'F/NBTS/BED/009/02', eff: '01/10/2013',
+    header: ['name', 'model', 'serial', 'code', 'date', 'time'],
+    fields: [
+      { k: 'statusAt', t: 'text', label: 'حالة الجهاز وقت الإعلام بالفصل' },
+      { k: 'reason', t: 'select', label: 'سبب الفصل', opts: ['صيانة دورية', 'معايرة', 'إصلاح عطل', 'أخرى'] },
+      { k: 'notes', t: 'area', label: 'ملاحظات', rows: 3 }
+    ],
+    sigs: [['dept', 'عن القسم'], ['bed', 'عن الهندسة الطبية']]
+  },
+  pmcal: {
+    title: 'Equipment PM & CAL Form — جدول الصيانة والمعايرة السنوي', no: 'F/NBTS/BED/013/02', eff: '15/09/2009',
+    header: ['name', 'model', 'vendor', 'serial', 'code', 'monthYear'],
+    fields: [
+      { k: 'grid', t: 'grid13', label: 'المتابعة الشهرية' }
+    ],
+    sigs: []
+  },
+  round: {
+    title: 'المرور الدوري على الأقسام', no: 'F/NBTS/BED/020/02', eff: '01/01/2025',
+    header: ['dept', 'monthYear'],
+    fields: [
+      { k: 'rows', t: 'rows', label: 'أجهزة القسم', cols: [{ k: 'name', label: 'Equipment Name' }, { k: 'serial', label: 'S/N' }, { k: 'card', label: 'Status Card' }, { k: 'pmcal', label: 'PM & CAL Form' }, { k: 'cal', label: 'Expiry CAL' }, { k: 'notes', label: 'Notes' }], min: 5, devicePick: true }
+    ],
+    sigs: [['dept', 'رئيس القسم'], ['bed', 'رئيس قسم الهندسة الطبية']]
+  },
+  roundReport: {
+    title: 'تقرير مرور (متابعة وتفتيش) على أعمال الهندسة الطبية', no: 'F/NBTC/BED/027/03', eff: '01/01/2025',
+    header: ['center', 'date'],
+    fields: [
+      { k: 'checks', t: 'checklist27', label: 'نقاط المرور' },
+      { k: 'faults', t: 'rows', label: 'أعطال الأجهزة', cols: [{ k: 'device', label: 'الجهاز' }, { k: 'serial', label: 'الرقم المسلسل' }, { k: 'fault', label: 'العطل' }], min: 2 },
+      { k: 'needs', t: 'rows', label: 'إحتياجات الأجهزة', cols: [{ k: 'device', label: 'الجهاز' }, { k: 'qty', label: 'العدد' }, { k: 'notes', label: 'ملاحظات' }], min: 2 },
+      { k: 'training', t: 'rows', label: 'التدريب', cols: [{ k: 'training', label: 'التدريب' }, { k: 'trainee', label: 'المتدرب' }], min: 2 }
+    ],
+    sigs: [['doer', 'القائم بالعمل من المركز القومى'], ['bed', 'مسئول الهندسة الطبية بالمركز'], ['manager', 'مدير المركز والختم']]
+  },
+  alarmCheck: {
+    title: 'Alarm check Form — فحص الإنذارات', no: 'F/NBTS/BED/035/02', eff: '01/11/2024',
+    header: ['center', 'dept', 'date'],
+    fields: [
+      { k: 'thermo', t: 'group', label: 'الترمومتر المعاير', fields: [
+        { k: 'serial', label: 'S.N.' }, { k: 'cert', label: 'رقم شهادة المعايرة' }] },
+      { k: 'tests', t: 'rows', label: 'الاختبارات', cols: [{ k: 'name', label: 'Equipment Name' }, { k: 'serial', label: 'S.N' }, { k: 'code', label: 'Code' }, { k: 'type', label: 'High / Low' }, { k: 'point', label: 'Alarm point (C)' }, { k: 'beforeEq', label: 'قبل: الجهاز' }, { k: 'beforeTh', label: 'قبل: الترمومتر' }, { k: 'afterEq', label: 'بعد: الجهاز' }, { k: 'afterTh', label: 'بعد: الترمومتر' }, { k: 'result', label: 'ACC / NAC' }], min: 3, devicePick: true }
+    ],
+    sigs: [['doer', 'القائم بالفحص'], ['bed', 'مسئول الهندسة الطبية']]
+  },
+  alarms: {
+    title: 'سجل الإنذارات', no: 'F/NBTS/BED/036/01', eff: '01/01/2025',
+    header: ['dept', 'date'],
+    fields: [
+      { k: 'rows', t: 'rows', label: 'الإنذارات', cols: [{ k: 'code', label: 'الكود' }, { k: 'time', label: 'وقت الإنذار' }, { k: 'recv', label: 'متلقى الإنذار' }, { k: 'accept', label: 'وقت قبول الإنذار' }, { k: 'degree', label: 'الدرجة' }, { k: 'cause', label: 'سبب الإنذار' }, { k: 'action', label: 'ما تم' }], min: 5 }
+    ],
+    sigs: [['bed', 'مسئول الهندسة الطبية']]
+  },
+  inventory: {
+    title: 'سجل حصر الأجهزة الطبية', no: 'F/NBTS/BED/003/03', eff: '01/06/2022',
+    header: ['center', 'dept', 'lab', 'date'],
+    fields: [
+      { k: 'rows', t: 'rows', label: 'الأجهزة المسجلة', fillDept: true, devicePick: true, cols: [
+        { k: 'no', label: 'No.' }, { k: 'name', label: 'Equipment Name' }, { k: 'make', label: 'Make' },
+        { k: 'manufacturer', label: 'Manufacturer' }, { k: 'model', label: 'Model' },
+        { k: 'serial', label: 'S/N' }, { k: 'code', label: 'Code No.' }], min: 8 },
+      { k: 'notes', t: 'area', label: 'ملاحظات', rows: 2 }
+    ],
+    sigs: [['head', 'Head Of Department'], ['qo', 'Quality Officer']]
+  },
+  handover: {
+    title: 'محضر تركيب وتشغيل وتدريب', no: 'Handover Record', eff: '',
+    header: ['center', 'dept', 'name', 'model', 'country', 'date'],
+    fields: [
+      { k: 'supplier', t: 'group', label: 'بيانات المورد', fields: [
+        { k: 'name', label: 'الشركة الموردة' }, { k: 'addr', label: 'العنوان' },
+        { k: 'phone', label: 'التليفون' }, { k: 'email', label: 'البريد الإلكتروني' }] },
+      { k: 'agree', t: 'group', label: 'الاتفاقية وأمر التوريد', fields: [
+        { k: 'no', label: 'رقم الاتفاقية' }, { k: 'po', label: 'رقم أمر التوريد' }, { k: 'warranty', label: 'شهادة الضمان' }] },
+      { k: 'qty', t: 'text', label: 'عدد الأجهزة المسلمة' },
+      { k: 'training', t: 'select', label: 'التدريب على الجهاز', opts: ['تم تدريب المختصين على الجهاز', 'لم يتم التدريب'] },
+      { k: 'serials', t: 'rows', label: 'أرقام السيريال المسلمة', cols: [{ k: 'no', label: 'NO.' }, { k: 'serial', label: 'S.N.' }], min: 8 },
+      { k: 'notes', t: 'area', label: 'ملاحظات', rows: 3 }
+    ],
+    sigs: [['eng', 'مهندس الشركة'], ['committee', 'لجنة الاستلام'], ['stamp', 'ختم المستشفى']]
+  }
+};
+
+const V34_HEADER_FIELDS = {
+  center: { label: 'إسم المركز', auto: 'center' },
+  lab: { label: 'المعمل', auto: '' },
+  dept: { label: 'القسم', auto: 'dept' },
+  name: { label: 'اسم الجهاز', auto: 'name' },
+  model: { label: 'الموديل', auto: 'model' },
+  code: { label: 'الرقم الكودى', auto: 'codeNo' },
+  serial: { label: 'الرقم المسلسل', auto: 'serial' },
+  vendor: { label: 'المصنع', auto: 'brand' },
+  country: { label: 'بلد المنشأ', auto: 'country' },
+  date: { label: 'التاريخ', auto: 'today' },
+  faultDate: { label: 'تاريخ العطل', auto: 'today' },
+  repairDate: { label: 'تاريخ الإصلاح', auto: 'today' },
+  time: { label: 'الساعة', auto: 'now' },
+  monthYear: { label: 'شهر / سنة', auto: 'monthyear' },
+  receiver: { label: 'المستلم', auto: '' },
+  from: { label: 'من', auto: '' }
+};
+
+const V34_CHECK27 = [
+  'تواجد فنى الأجهزة الطبية أثناء المرور',
+  'يوجد كروت تعريف الأجهزة كاملة وملصقة على الأجهزة (Status Card)',
+  'فترة صلاحية معايرة الاجهزة سارية وملصقة على الأجهزة',
+  'إستمارات الصيانة والمعايرة كاملة وموقعة (Equipment PM& CAL)',
+  'تسجيل درجات الحرارة يوميا',
+  'تغيير Chart اسبوعيا (إن وجدت)',
+  'شاشة مراقبة درجات الحرارة تعمل (إن وجدت)',
+  'التأكد من وجود Log book لكل معمل على حدة',
+  'التأكد من وجود حصر للأجهزة الطبية لكل معمل فى Log book',
+  'الأجهزة المعطلة مرسل بها نماذج إبلاغ عن عطل',
+  'التأكد من وجود إستمارة التركيب فى ملف كل جهاز',
+  'التأكد من وجود نماذج الإبلاغ عن الأعطال وتقارير الإصلاح فى ملف الجهاز',
+  'التأكد من عمل الصيانة الدورية و التوقيع فى نماذج الصيانة الدورية',
+  'التأكد من عمل المعايرات فى مواعيدها وعمل شهادات المعايرة',
+  'عمل الخطة الشهرية للصيانة الوقائية والمعايرة',
+  'التأكد من عمل المرور الدورى على الأقسام شهريا',
+  'استخدام نموذج صيانة الـ EKF',
+  'استخدام نموذج صيانة الـ Pipette',
+  'استخدام نموذج صيانة الـ Shaker Balance',
+  'عمل إختبار الإنذار'
+];
+
+const V34_MONTHS = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
+const V34_PMCAL_ROWS = ['شهري', 'ربع سنوي', 'نصف سنوي', 'سنوي'];
+
+let v34State = { kind: null, id: null, deviceId: null, pads: {} };
+
+function v34Uid() { return 'FRM-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 7); }
+function v34Today() { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+function v34Now() { const d = new Date(); return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); }
+function v34MonthYear() { const d = new Date(); return d.getFullYear() + ' / ' + (d.getMonth() + 1); }
+function v34Esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]; }); }
+
+function v34DeviceOptions() {
+  const list = (typeof getScopedDevices === 'function' ? getScopedDevices() : (state.devices || []));
+  return '<option value="">— اختر الجهاز —</option>' + list.slice().sort(function (a, b) {
+    return String(a.name || '').localeCompare(String(b.name || ''), 'ar');
+  }).map(function (d) {
+    return '<option value="' + v34Esc(d.id) + '">' + v34Esc((d.name || '') + ' — ' + (d.codeNo || d.serial || '')) + '</option>';
+  }).join('');
+}
+
+function v34FindDevice(id) { return (state.devices || []).find(function (d) { return d && d.id === id; }) || null; }
+
+function v34FieldHtml(f, val) {
+  const v = val == null ? '' : val;
+  if (f.t === 'text' || f.t === 'date' || f.t === 'time') {
+    return '<label class="block"><span class="block text-[12px] font-bold text-slate-600 mb-1">' + v34Esc(f.label) + '</span>' +
+      '<input data-f="' + f.k + '" type="' + (f.t === 'text' ? 'text' : f.t) + '" value="' + v34Esc(v) + '" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-teal-500 outline-none" /></label>';
+  }
+  if (f.t === 'area') {
+    return '<label class="block"><span class="block text-[12px] font-bold text-slate-600 mb-1">' + v34Esc(f.label) + '</span>' +
+      '<textarea data-f="' + f.k + '" rows="' + (f.rows || 3) + '" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-teal-500 outline-none">' + v34Esc(v) + '</textarea></label>';
+  }
+  if (f.t === 'select') {
+    return '<label class="block"><span class="block text-[12px] font-bold text-slate-600 mb-1">' + v34Esc(f.label) + '</span>' +
+      '<select data-f="' + f.k + '" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm bg-white focus:ring-2 focus:ring-teal-500 outline-none">' +
+      '<option value="">—</option>' + f.opts.map(function (o) { return '<option value="' + v34Esc(o) + '"' + (v === o ? ' selected' : '') + '>' + v34Esc(o) + '</option>'; }).join('') +
+      '</select></label>';
+  }
+  if (f.t === 'checks') {
+    const arr = Array.isArray(v) ? v : [];
+    return '<div><div class="text-[12px] font-bold text-slate-600 mb-1">' + v34Esc(f.label) + '</div><div class="grid grid-cols-1 sm:grid-cols-' + (f.cols || 2) + ' gap-1.5">' +
+      f.opts.map(function (o, i) {
+        return '<label class="flex items-start gap-2 text-[13px] bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-2"><input type="checkbox" data-f="' + f.k + '" data-v="' + v34Esc(o) + '" ' + (arr.indexOf(o) !== -1 ? 'checked' : '') + ' class="mt-0.5 w-4 h-4 accent-teal-700" /><span>' + v34Esc(o) + '</span></label>';
+      }).join('') + '</div></div>';
+  }
+  if (f.t === 'group') {
+    const g = v && typeof v === 'object' ? v : {};
+    return '<div><div class="text-[12px] font-bold text-slate-600 mb-1">' + v34Esc(f.label) + '</div><div class="grid grid-cols-1 sm:grid-cols-3 gap-2">' +
+      f.fields.map(function (sf) {
+        return '<input data-g="' + f.k + '.' + sf.k + '" value="' + v34Esc(g[sf.k] || '') + '" placeholder="' + v34Esc(sf.label) + '" class="px-3 py-2 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-teal-500 outline-none" />';
+      }).join('') + '</div></div>';
+  }
+  if (f.t === 'rows') {
+    const rows = Array.isArray(v) && v.length ? v : Array.from({ length: f.min || 1 }, function () { return {}; });
+    const cols = f.cols;
+    return '<div><div class="flex items-center justify-between mb-1"><span class="text-[12px] font-bold text-slate-600">' + v34Esc(f.label) + '</span>' +
+      '<button type="button" onclick="v34AddRow(this)" class="text-[11px] font-bold px-2 py-1 rounded-lg bg-teal-50 text-teal-800 border border-teal-200">+ صف</button></div>' +
+      (f.devicePick ? '<div class="mb-2"><select onchange="v34FillRowDevice(this)" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm bg-white"><option value="">— أضف جهازاً من السجل —</option>' + v34DeviceOptions() + '</select></div>' : '') +
+      (f.fillDept ? '<div class="mb-2"><button type="button" onclick="v34FillDeptRows(this)" class="w-full px-3 py-2 rounded-xl bg-teal-50 text-teal-800 border border-teal-200 text-[12px] font-bold">تعبئة كل أجهزة القسم تلقائياً</button></div>' : '') +
+      '<div data-rows="' + f.k + '" class="space-y-2">' + rows.map(function (r) {
+        return '<div data-row="' + f.k + '" class="grid grid-cols-2 sm:grid-cols-' + cols.length + ' gap-1.5">' + cols.map(function (c) {
+          return '<input data-c="' + c.k + '" value="' + v34Esc(r[c.k] || '') + '" placeholder="' + v34Esc(c.label) + '" class="px-2 py-1.5 rounded-lg border border-slate-200 text-[12px] focus:ring-2 focus:ring-teal-500 outline-none" />';
+        }).join('') + '</div>';
+      }).join('') + '</div></div>';
+  }
+  if (f.t === 'checklist27') {
+    const arr = Array.isArray(v) ? v : [];
+    return '<div><div class="text-[12px] font-bold text-slate-600 mb-1">' + v34Esc(f.label) + '</div><div class="space-y-1.5">' +
+      V34_CHECK27.map(function (t, i) {
+        const rec = arr[i] || {};
+        return '<div class="grid grid-cols-[1fr_auto_auto] items-center gap-2 bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5">' +
+          '<span class="text-[12px]">' + (i + 1) + '. ' + v34Esc(t) + '</span>' +
+          '<select data-c27="' + i + '" class="px-2 py-1 rounded-lg border border-slate-200 text-[11px] bg-white"><option value="">—</option><option value="نعم"' + (rec.v === 'نعم' ? ' selected' : '') + '>نعم</option><option value="لا"' + (rec.v === 'لا' ? ' selected' : '') + '>لا</option></select>' +
+          '<input data-c27n="' + i + '" value="' + v34Esc(rec.note || '') + '" placeholder="ملاحظات" class="w-28 px-2 py-1 rounded-lg border border-slate-200 text-[11px]" /></div>';
+      }).join('') + '</div></div>';
+  }
+  if (f.t === 'grid13') {
+    const g = v && typeof v === 'object' ? v : {};
+    return '<div><div class="text-[12px] font-bold text-slate-600 mb-1">' + v34Esc(f.label) + '</div>' +
+      '<div class="overflow-x-auto"><table class="text-[11px] border-collapse min-w-[900px]"><thead><tr class="bg-slate-100">' +
+      '<th class="border border-slate-200 px-1 py-1">الدورية</th><th class="border border-slate-200 px-1 py-1">Responsible Staff</th>' +
+      V34_MONTHS.map(function (m) { return '<th class="border border-slate-200 px-1 py-1">' + m + '</th>'; }).join('') +
+      '<th class="border border-slate-200 px-1 py-1">Reviewed By</th></tr></thead><tbody>' +
+      V34_PMCAL_ROWS.map(function (r, ri) {
+        const row = (g[ri] && typeof g[ri] === 'object') ? g[ri] : {};
+        return '<tr><td class="border border-slate-200 px-1 py-1 font-bold whitespace-nowrap">' + r + '</td>' +
+          '<td class="border border-slate-200 p-0"><input data-g13="' + ri + '.staff" value="' + v34Esc(row.staff || '') + '" class="w-full px-1 py-1 text-[11px] outline-none" /></td>' +
+          V34_MONTHS.map(function (m, mi) {
+            return '<td class="border border-slate-200 p-0 text-center"><input type="checkbox" data-g13="' + ri + '.m' + mi + '" ' + (row['m' + mi] ? 'checked' : '') + ' class="w-4 h-4 accent-teal-700" /></td>';
+          }).join('') +
+          '<td class="border border-slate-200 p-0"><input data-g13="' + ri + '.rev" value="' + v34Esc(row.rev || '') + '" class="w-full px-1 py-1 text-[11px] outline-none" /></td></tr>';
+      }).join('') + '</tbody></table></div></div>';
+  }
+  return '';
+}
+
+function v34SigHtml(key, label, sig) {
+  const s = sig || {};
+  return '<div class="rounded-xl border border-slate-200 bg-white p-2.5" data-sig="' + key + '">' +
+    '<div class="text-[12px] font-extrabold text-slate-700 mb-1">' + v34Esc(label) + '</div>' +
+    '<div class="grid grid-cols-2 gap-2 mb-1.5">' +
+    '<input data-sig-name="' + key + '" value="' + v34Esc(s.name || '') + '" placeholder="الاسم" class="px-2 py-1.5 rounded-lg border border-slate-200 text-[12px]" />' +
+    '<input data-sig-date="' + key + '" type="date" value="' + v34Esc(s.date || v34Today()) + '" class="px-2 py-1.5 rounded-lg border border-slate-200 text-[12px]" /></div>' +
+    '<div class="relative"><canvas data-sig-pad="' + key + '" width="600" height="150" class="w-full h-[90px] rounded-lg border border-dashed border-slate-300 bg-slate-50 touch-none"></canvas>' +
+    '<button type="button" onclick="v34ClearPad(\'' + key + '\')" class="absolute top-1 left-1 text-[10px] font-bold px-2 py-0.5 rounded bg-white border border-slate-300">مسح</button></div>' +
+    '<div class="text-[10px] text-slate-400 mt-1">وقّع بإصبعك في المربع (اختياري) — أو اكتف بالاسم والتاريخ.</div></div>';
+}
+
+window.v34Open = function (kind, existing) {
+  const spec = V34_SPECS[kind];
+  if (!spec) return;
+  v34State = { kind: kind, id: existing ? existing.id : null, deviceId: existing ? existing.device_id : null, pads: {} };
+  const d = existing ? (existing.data || {}) : {};
+  const head = d.header || {};
+  const title = document.getElementById('f34-title');
+  if (title) title.textContent = spec.title;
+
+  let html = '';
+  if (spec.header && spec.header.length) {
+    html += '<div class="rounded-xl border border-slate-200 bg-slate-50 p-2.5 space-y-2">' +
+      '<div class="flex items-center justify-between gap-2"><span class="text-[12px] font-extrabold text-slate-700">بيانات الجهاز</span>' +
+      '<span class="text-[10px] text-slate-500">' + v34Esc(spec.no) + '</span></div>' +
+      '<select id="f34-device" onchange="v34PickDevice(this.value)" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm bg-white">' + v34DeviceOptions() + '</select>' +
+      '<div class="grid grid-cols-2 sm:grid-cols-4 gap-2">' +
+      spec.header.map(function (hk) {
+        const hf = V34_HEADER_FIELDS[hk] || { label: hk, auto: '' };
+        const val = head[hk] != null ? head[hk] : (hf.auto === 'today' ? v34Today() : hf.auto === 'now' ? v34Now() : hf.auto === 'monthyear' ? v34MonthYear() : hf.auto === 'center' ? V34_CENTER : '');
+        return '<label class="block"><span class="block text-[11px] font-bold text-slate-500 mb-0.5">' + v34Esc(hf.label) + '</span>' +
+          '<input data-h="' + hk + '" value="' + v34Esc(val) + '" class="w-full px-2 py-1.5 rounded-lg border border-slate-200 text-[12px] bg-white" /></label>';
+      }).join('') + '</div></div>';
+  }
+
+  html += '<div class="space-y-3">' + spec.fields.map(function (f) { return v34FieldHtml(f, d[f.k]); }).join('') + '</div>';
+
+  if (spec.sigs && spec.sigs.length) {
+    html += '<div class="space-y-2"><div class="text-[12px] font-extrabold text-slate-700">التوقيعات</div><div class="grid grid-cols-1 sm:grid-cols-' + (spec.sigs.length > 2 ? 3 : 2) + ' gap-2">' +
+      spec.sigs.map(function (sg) { return v34SigHtml(sg[0], sg[1], (d.sigs || {})[sg[0]]); }).join('') + '</div></div>';
+  }
+
+  const body = document.getElementById('f34-body');
+  if (body) body.innerHTML = html;
+  if (existing && existing.device_id) { const sel = document.getElementById('f34-device'); if (sel) sel.value = existing.device_id; }
+  document.querySelectorAll('#f34-body canvas[data-sig-pad]').forEach(function (cv) { v34WirePad(cv); });
+  if (existing && (d.sigs || {})) {
+    Object.keys(d.sigs || {}).forEach(function (k) {
+      const img = d.sigs[k] && d.sigs[k].draw;
+      if (img) { v34DrawSaved(k, img); }
+    });
+  }
+  openModal('modal-f34');
+  if (window.lucide) lucide.createIcons();
+};
+
+window.v34PickDevice = function (id) {
+  v34State.deviceId = id;
+  const dev = v34FindDevice(id);
+  if (!dev) return;
+  const set = function (k, v) { const el = document.querySelector('#f34-body [data-h="' + k + '"]'); if (el && !el.value) el.value = v == null ? '' : v; };
+  set('name', dev.name); set('model', dev.model); set('code', dev.codeNo); set('serial', dev.serial);
+  set('dept', dev.dept); set('vendor', dev.brand); set('country', dev.country); set('center', V34_CENTER);
+};
+
+window.v34AddRow = function (btn) {
+  const wrap = btn.closest('div').parentElement.querySelector('[data-rows]');
+  if (!wrap) return;
+  const first = wrap.querySelector('[data-row]');
+  if (!first) return;
+  const clone = first.cloneNode(true);
+  clone.querySelectorAll('input').forEach(function (i) { i.value = ''; });
+  wrap.appendChild(clone);
+};
+
+window.v34FillRowDevice = function (sel) {
+  const id = sel.value; if (!id) return;
+  const dev = v34FindDevice(id);
+  const box = sel.closest('div').parentElement.querySelector('[data-rows]');
+  const rows = box ? Array.from(box.querySelectorAll('[data-row]')) : [];
+  let target = rows.find(function (r) { const n = r.querySelector('[data-c="name"]'); return n && !n.value.trim(); }) || null;
+  if (!target) { const add = sel.closest('div').parentElement.querySelector('button'); if (add) { v34AddRow(add); const rs = box.querySelectorAll('[data-row]'); target = rs[rs.length - 1]; } }
+  if (!target) return;
+  const set = function (k, v) { const el = target.querySelector('[data-c="' + k + '"]'); if (el) el.value = v == null ? '' : v; };
+  set('name', dev.name); set('model', dev.model); set('serial', dev.serial); set('dept', dev.dept); set('code', dev.codeNo);
+  sel.value = '';
+};
+
+window.v34FillDeptRows = function (btn) {
+  const spec = V34_SPECS[v34State.kind];
+  if (!spec) return;
+  const f = (spec.fields || []).find(function (x) { return x.t === 'rows' && x.fillDept; });
+  if (!f) return;
+  const deptEl = document.querySelector('#f34-body [data-h="dept"]');
+  const dept = (deptEl ? deptEl.value : '').trim();
+  const all = (typeof getScopedDevices === 'function' ? getScopedDevices() : (state.devices || []));
+  const list = all.filter(function (d) { return d && (!dept || d.dept === dept); })
+    .slice().sort(function (a, b) {
+      return String(a.nameEn || a.name || '').localeCompare(String(b.nameEn || b.name || ''), 'en');
+    });
+  if (!list.length) { showToast('لا توجد أجهزة مطابقة للقسم', 'warn'); return; }
+  const wrap = btn.closest('div').parentElement.querySelector('[data-rows]');
+  if (!wrap) return;
+  wrap.innerHTML = list.map(function (d, i) {
+    return '<div data-row="' + f.k + '" class="grid grid-cols-2 sm:grid-cols-' + f.cols.length + ' gap-1.5">' + f.cols.map(function (c) {
+      let v = '';
+      if (c.k === 'no') v = String(i + 1);
+      else if (c.k === 'name') v = d.nameEn || d.name || '';
+      else if (c.k === 'make') v = d.country || '';
+      else if (c.k === 'manufacturer') v = d.brand || '';
+      else if (c.k === 'model') v = d.model || '';
+      else if (c.k === 'serial') v = d.serial || '';
+      else if (c.k === 'code') v = d.codeNo || d.id || '';
+      return '<input data-c="' + c.k + '" value="' + v34Esc(v) + '" placeholder="' + v34Esc(c.label) + '" class="px-2 py-1.5 rounded-lg border border-slate-200 text-[12px] focus:ring-2 focus:ring-teal-500 outline-none" />';
+    }).join('') + '</div>';
+  }).join('');
+  showToast('تمت تعبئة ' + list.length + ' جهاز' + (dept ? ' من ' + dept : ''));
+};
+
+function v34WirePad(cv) {
+  const key = cv.getAttribute('data-sig-pad');
+  const ctx = cv.getContext('2d');
+  ctx.lineWidth = 3; ctx.lineCap = 'round'; ctx.strokeStyle = '#0f172a';
+  let drawing = false, last = null;
+  const pos = function (e) {
+    const r = cv.getBoundingClientRect();
+    const t = e.touches ? e.touches[0] : e;
+    return { x: (t.clientX - r.left) * (cv.width / r.width), y: (t.clientY - r.top) * (cv.height / r.height) };
+  };
+  const start = function (e) { drawing = true; last = pos(e); e.preventDefault(); };
+  const move = function (e) { if (!drawing) return; const p = pos(e); ctx.beginPath(); ctx.moveTo(last.x, last.y); ctx.lineTo(p.x, p.y); ctx.stroke(); last = p; e.preventDefault(); };
+  const end = function () { drawing = false; v34State.pads[key] = cv.toDataURL('image/png'); };
+  cv.addEventListener('mousedown', start); cv.addEventListener('mousemove', move); window.addEventListener('mouseup', end);
+  cv.addEventListener('touchstart', start, { passive: false }); cv.addEventListener('touchmove', move, { passive: false }); cv.addEventListener('touchend', end);
+}
+
+window.v34ClearPad = function (key) {
+  const cv = document.querySelector('canvas[data-sig-pad="' + key + '"]');
+  if (cv) cv.getContext('2d').clearRect(0, 0, cv.width, cv.height);
+  v34State.pads[key] = '';
+};
+
+function v34DrawSaved(key, dataUrl) {
+  const cv = document.querySelector('canvas[data-sig-pad="' + key + '"]');
+  if (!cv || !dataUrl) return;
+  const img = new Image();
+  img.onload = function () { cv.getContext('2d').drawImage(img, 0, 0, cv.width, cv.height); };
+  img.src = dataUrl;
+  v34State.pads[key] = dataUrl;
+}
+
+function v34Collect() {
+  const spec = V34_SPECS[v34State.kind];
+  const header = {};
+  document.querySelectorAll('#f34-body [data-h]').forEach(function (el) { header[el.getAttribute('data-h')] = el.value; });
+  const data = { header: header, sigs: {} };
+  spec.fields.forEach(function (f) {
+    if (f.t === 'text' || f.t === 'area' || f.t === 'date' || f.t === 'time' || f.t === 'select') {
+      const el = document.querySelector('#f34-body [data-f="' + f.k + '"]');
+      data[f.k] = el ? el.value : '';
+    } else if (f.t === 'checks') {
+      data[f.k] = Array.from(document.querySelectorAll('#f34-body [data-f="' + f.k + '"]:checked')).map(function (i) { return i.getAttribute('data-v'); });
+    } else if (f.t === 'group') {
+      const g = {};
+      f.fields.forEach(function (sf) {
+        const el = document.querySelector('#f34-body [data-g="' + f.k + '.' + sf.k + '"]');
+        g[sf.k] = el ? el.value : '';
+      });
+      data[f.k] = g;
+    } else if (f.t === 'rows') {
+      data[f.k] = Array.from(document.querySelectorAll('#f34-body [data-row="' + f.k + '"]')).map(function (r) {
+        const o = {};
+        f.cols.forEach(function (c) { const el = r.querySelector('[data-c="' + c.k + '"]'); o[c.k] = el ? el.value : ''; });
+        return o;
+      }).filter(function (o) { return Object.keys(o).some(function (k) { return String(o[k] || '').trim(); }); });
+    } else if (f.t === 'checklist27') {
+      data[f.k] = V34_CHECK27.map(function (t, i) {
+        const v = document.querySelector('#f34-body [data-c27="' + i + '"]');
+        const n = document.querySelector('#f34-body [data-c27n="' + i + '"]');
+        return { v: v ? v.value : '', note: n ? n.value : '' };
+      });
+    } else if (f.t === 'grid13') {
+      const g = {};
+      V34_PMCAL_ROWS.forEach(function (r, ri) {
+        const o = {};
+        const st = document.querySelector('#f34-body [data-g13="' + ri + '.staff"]'); o.staff = st ? st.value : '';
+        const rv = document.querySelector('#f34-body [data-g13="' + ri + '.rev"]'); o.rev = rv ? rv.value : '';
+        V34_MONTHS.forEach(function (m, mi) { const cb = document.querySelector('#f34-body [data-g13="' + ri + '.m' + mi + '"]'); o['m' + mi] = cb ? !!cb.checked : false; });
+        g[ri] = o;
+      });
+      data[f.k] = g;
+    }
+  });
+  (spec.sigs || []).forEach(function (sg) {
+    const k = sg[0];
+    const n = document.querySelector('#f34-body [data-sig-name="' + k + '"]');
+    const dd = document.querySelector('#f34-body [data-sig-date="' + k + '"]');
+    data.sigs[k] = { name: n ? n.value : '', date: dd ? dd.value : '', draw: v34State.pads[k] || '' };
+  });
+  return data;
+}
+
+window.v34Save = async function () {
+  const spec = V34_SPECS[v34State.kind];
+  const data = v34Collect();
+  const dev = v34FindDevice(v34State.deviceId);
+  const row = {
+    id: v34State.id || v34Uid(),
+    kind: v34State.kind,
+    device_id: v34State.deviceId || null,
+    dept: (data.header && data.header.dept) || (dev ? dev.dept : '') || '',
+    form_no: spec.no,
+    data: data,
+    created_by: (lcSession() || {}).user || '',
+    updated_at: new Date().toISOString()
+  };
+  try {
+    const c = window.CMMS_CLOUD.client();
+    const r = await c.from('forms').upsert(row);
+    if (r.error) throw r.error;
+    v34State.id = row.id;
+    showToast('تم حفظ النموذج');
+    try { if (window.__audit) window.__audit('form_save', spec.title + ' — ' + ((data.header && data.header.name) || ''), { kind: v34State.kind }); } catch (e) {}
+    v34RenderList();
+  } catch (e) {
+    showToast('تعذر الحفظ: ' + (e.message || ''), 'error');
+  }
+};
+
+window.v34Print = function () {
+  const spec = V34_SPECS[v34State.kind];
+  const data = v34Collect();
+  v34PrintData(spec, data);
+};
+
+function v34PrintData(spec, data) {
+  const h = data.header || {};
+  const esc = v34Esc;
+  const row = function (label, val) {
+    return '<tr><th>' + esc(label) + '</th><td>' + esc(val || '') + '</td></tr>';
+  };
+  let body = '<table class="grid">' + spec.header.map(function (hk) {
+    const hf = V34_HEADER_FIELDS[hk] || { label: hk };
+    return row(hf.label, h[hk]);
+  }).join('') + '</table>';
+
+  spec.fields.forEach(function (f) {
+    if (f.t === 'checks') {
+      const arr = data[f.k] || [];
+      body += '<h4>' + esc(f.label) + '</h4><div class="checks">' + f.opts.map(function (o) {
+        return '<span>' + (arr.indexOf(o) !== -1 ? '☑' : '☐') + ' ' + esc(o) + '</span>';
+      }).join('') + '</div>';
+    } else if (f.t === 'area') {
+      body += '<h4>' + esc(f.label) + '</h4><div class="box">' + esc(data[f.k] || '').replace(/\n/g, '<br>') + '</div>';
+    } else if (f.t === 'text' || f.t === 'select') {
+      body += '<h4>' + esc(f.label) + '</h4><div class="box">' + esc(data[f.k] || '') + '</div>';
+    } else if (f.t === 'group') {
+      const g = data[f.k] || {};
+      body += '<h4>' + esc(f.label) + '</h4><table class="grid">' + f.fields.map(function (sf) { return row(sf.label, g[sf.k]); }).join('') + '</table>';
+    } else if (f.t === 'rows') {
+      body += '<h4>' + esc(f.label) + '</h4><table class="grid"><thead><tr>' + f.cols.map(function (c) { return '<th class="c">' + esc(c.label) + '</th>'; }).join('') + '</tr></thead><tbody>' +
+        ((data[f.k] || []).length ? data[f.k] : [{}]).map(function (r) {
+          return '<tr>' + f.cols.map(function (c) { return '<td>' + esc(r[c.k] || '') + '</td>'; }).join('') + '</tr>';
+        }).join('') + '</tbody></table>';
+    } else if (f.t === 'checklist27') {
+      body += '<h4>' + esc(f.label) + '</h4><table class="grid"><thead><tr><th>م</th><th>النقاط</th><th>نعم</th><th>لا</th><th>الملاحظات</th></tr></thead><tbody>' +
+        V34_CHECK27.map(function (t, i) {
+          const r = (data[f.k] || [])[i] || {};
+          return '<tr><td>' + (i + 1) + '</td><td class="r">' + esc(t) + '</td><td>' + (r.v === 'نعم' ? '✔' : '') + '</td><td>' + (r.v === 'لا' ? '✔' : '') + '</td><td>' + esc(r.note || '') + '</td></tr>';
+        }).join('') + '</tbody></table>';
+    } else if (f.t === 'grid13') {
+      const g = data[f.k] || {};
+      body += '<h4>' + esc(f.label) + '</h4><table class="grid small"><thead><tr><th>الدورية</th><th>Responsible Staff</th>' +
+        V34_MONTHS.map(function (m) { return '<th>' + esc(m.slice(0, 3)) + '</th>'; }).join('') + '<th>Reviewed By</th></tr></thead><tbody>' +
+        V34_PMCAL_ROWS.map(function (r, ri) {
+          const o = g[ri] || {};
+          return '<tr><td class="c">' + r + '</td><td>' + esc(o.staff || '') + '</td>' +
+            V34_MONTHS.map(function (m, mi) { return '<td class="c">' + (o['m' + mi] ? '✔' : '') + '</td>'; }).join('') +
+            '<td>' + esc(o.rev || '') + '</td></tr>';
+        }).join('') + '</tbody></table>';
+    }
+  });
+
+  let sigs = '';
+  if (spec.sigs && spec.sigs.length) {
+    sigs = '<div class="sigs">' + spec.sigs.map(function (sg) {
+      const s = (data.sigs || {})[sg[0]] || {};
+      return '<div class="sig"><div class="sl">' + esc(sg[1]) + '</div>' +
+        (s.draw ? '<img src="' + s.draw + '" />' : '<div class="line"></div>') +
+        '<div class="sn">' + esc(s.name || '') + '</div><div class="sd">' + esc(s.date || '') + '</div></div>';
+    }).join('') + '</div>';
+  }
+
+  const html = '<!doctype html><html dir="rtl" lang="ar"><head><meta charset="utf-8"><title>' + esc(spec.title) + '</title><style>' +
+    '@page{size:A4 portrait;margin:12mm}' +
+    'body{font-family:"Segoe UI",Tahoma,Arial,sans-serif;color:#0f172a;font-size:9.6pt;margin:0;line-height:1.28}' +
+    '.hd{display:flex;align-items:center;justify-content:space-between;border-bottom:2px solid #0f766e;padding-bottom:4px;margin-bottom:6px}' +
+    '.hd h1{font-size:13pt;margin:0}.hd .sub{font-size:9pt;color:#475569}' +
+    'h2{font-size:12pt;text-align:center;margin:4px 0 6px}' +
+    'h4{font-size:9.4pt;margin:6px 0 3px;color:#0f766e}' +
+    'table.grid{width:100%;border-collapse:collapse;margin:2px 0 6px;table-layout:fixed}' +
+    'table.grid th,table.grid td{border:1px solid #94a3b8;padding:2px 4px;font-size:8.8pt;vertical-align:top;word-break:break-word;overflow-wrap:anywhere}' +
+    'table.grid th{background:#f1f5f9;text-align:right;width:26%}' +
+    'table.grid th.c,table.grid td.c{text-align:center;width:auto}' +
+    'table.grid td.r{text-align:right}' +
+    '.box{border:1px solid #94a3b8;min-height:34px;padding:4px;font-size:8.8pt;white-space:pre-wrap}' +
+    '.checks{display:grid;grid-template-columns:1fr 1fr;gap:1px 10px;font-size:8.8pt;border:1px solid #94a3b8;padding:4px}' +
+    '.sigs{display:flex;gap:12px;margin-top:10px;page-break-inside:avoid}' +
+    '.sig{flex:1;text-align:center;font-size:9pt}.sig .sl{font-weight:700;margin-bottom:4px}' +
+    '.sig img{max-height:48px;max-width:100%}.sig .line{border-bottom:1px solid #334155;height:30px}' +
+    '.sig .sn{margin-top:3px}.sig .sd{color:#475569}' +
+    '.ft{margin-top:12px;border-top:1px solid #cbd5e1;padding-top:4px;display:flex;justify-content:space-between;font-size:8.5pt;color:#475569}' +
+    '</style></head><body>' +
+    '<div class="hd"><div><h1>' + esc(V34_CENTER) + '</h1><div class="sub">إدارة الأجهزة الطبية — الهندسة الطبية</div></div>' +
+    '<div class="sub">' + esc(spec.no) + '</div></div>' +
+    '<h2>' + esc(spec.title) + '</h2>' + body + sigs +
+    '<div class="ft"><span>' + esc(spec.no) + '</span>' + (spec.eff ? '<span>تاريخ السريان: ' + esc(spec.eff) + '</span>' : '') + '<span>طُبع من برنامج إدارة الأجهزة الطبية</span></div>' +
+    '<script>window.onload=function(){setTimeout(function(){window.print();},350);};<\/script>' +
+    '</body></html>';
+
+  const w = window.open('', '_blank');
+  if (!w) { showToast('المتصفح منع نافذة الطباعة', 'error'); return; }
+  w.document.write(html);
+  w.document.close();
+}
+
+window.v34NewForDevice = function (deviceId) {
+  const kind = prompt('اكتب رقم النموذج:\n1 عطل  2 صيانة وقائية  3 تركيب  4 تقرير إصلاح  5 إيصال استلام  6 تصريح خروج  7 إعلام بفصل  8 جدول الصيانة والمعايرة  9 المرور الدوري  10 تقرير مرور  11 فحص الإنذارات  12 سجل الإنذارات  13 سجل حصر الأجهزة  14 محضر تركيب وتشغيل وتدريب', '1');
+  const map = { '1': 'fault', '2': 'pm', '3': 'install', '4': 'repair', '5': 'receipt', '6': 'exitpermit', '7': 'separation', '8': 'pmcal', '9': 'round', '10': 'roundReport', '11': 'alarmCheck', '12': 'alarms', '13': 'inventory', '14': 'handover' };
+  const k = map[String(kind || '').trim()];
+  if (!k) return;
+  v34Open(k);
+  const sel = document.getElementById('f34-device');
+  if (sel) { sel.value = deviceId; v34PickDevice(deviceId); }
+};
+window.v34OpenDevForm = function (id) {
+  const r = (window.__v34DevRows || []).find(function (x) { return x.id === id; });
+  if (r) v34Open(r.kind, r);
+};
+window.v34PrintDevForm = function (id) {
+  const r = (window.__v34DevRows || []).find(function (x) { return x.id === id; });
+  if (r) v34PrintData(V34_SPECS[r.kind], r.data || {});
+};
+window.v34RenderList = async function () {
+  const box = document.getElementById('f34-list');
+  if (!box) return;
+  box.innerHTML = '<div class="text-center text-slate-500 text-xs py-4">جارٍ التحميل…</div>';
+  let rows = [];
+  try {
+    const c = window.CMMS_CLOUD.client();
+    const r = await c.from('forms').select('id,kind,device_id,dept,form_no,data,created_at,created_by').order('created_at', { ascending: false }).limit(200);
+    if (r.error) throw r.error;
+    rows = r.data || [];
+  } catch (e) {
+    box.innerHTML = '<div class="text-center text-rose-600 text-xs py-4">' + v34Esc(e.message || 'تعذر تحميل النماذج') + '</div>';
+    return;
+  }
+  if (!rows.length) { box.innerHTML = '<div class="text-center text-slate-500 text-xs py-6">لا توجد نماذج محفوظة بعد.</div>'; return; }
+  box.innerHTML = '<div class="space-y-2">' + rows.map(function (r) {
+    const spec = V34_SPECS[r.kind] || { title: r.kind };
+    const h = (r.data && r.data.header) || {};
+    const when = r.created_at ? new Date(r.created_at).toLocaleString('ar-EG', { dateStyle: 'short', timeStyle: 'short' }) : '';
+    return '<div class="flex flex-wrap items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 py-2">' +
+      '<div class="flex-1 min-w-[140px]"><div class="text-[13px] font-extrabold text-slate-800">' + v34Esc(spec.title) + '</div>' +
+      '<div class="text-[11px] text-slate-500">' + v34Esc(h.name || '—') + ' · ' + v34Esc(h.date || '') + ' · ' + v34Esc(when) + '</div></div>' +
+      '<button type="button" onclick="v34OpenSaved(\'' + r.id + '\')" class="px-2.5 py-1.5 rounded-lg bg-slate-100 text-slate-800 text-[11px] font-bold">فتح</button>' +
+      '<button type="button" onclick="v34PrintSaved(\'' + r.id + '\')" class="px-2.5 py-1.5 rounded-lg bg-teal-700 text-white text-[11px] font-bold">طباعة</button>' +
+      '<button type="button" onclick="v34Delete(\'' + r.id + '\')" class="px-2.5 py-1.5 rounded-lg bg-rose-50 text-rose-700 border border-rose-200 text-[11px] font-bold">حذف</button>' +
+      '</div>';
+  }).join('') + '</div>';
+  window.__v34Rows = rows;
+};
+
+window.v34OpenSaved = function (id) {
+  const r = (window.__v34Rows || []).find(function (x) { return x.id === id; });
+  if (r) v34Open(r.kind, r);
+};
+window.v34PrintSaved = function (id) {
+  const r = (window.__v34Rows || []).find(function (x) { return x.id === id; });
+  if (!r) return;
+  v34PrintData(V34_SPECS[r.kind], r.data || {});
+};
+window.v34Delete = async function (id) {
+  if (!confirm('حذف النموذج نهائياً؟')) return;
+  try {
+    const c = window.CMMS_CLOUD.client();
+    const r = await c.from('forms').delete().eq('id', id);
+    if (r.error) throw r.error;
+    showToast('تم حذف النموذج');
+    v34RenderList();
+  } catch (e) { showToast('تعذر الحذف: ' + (e.message || ''), 'error'); }
+};
 
     function v32DrawerStyle(el, tone) {
       if (!el) return;
