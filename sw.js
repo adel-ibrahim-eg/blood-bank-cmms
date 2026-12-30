@@ -1,5 +1,5 @@
 /* CMMS service worker — shell cached, data always from the network, new deploy never stuck */
-const BUILD = 'v32-2026-12-29';
+const BUILD = 'v37-2026-12-29';
 const CACHE = 'cmms-' + BUILD;
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png'];
 
@@ -17,11 +17,16 @@ self.addEventListener('fetch', (e) => {
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return; // Supabase and everything else: always the network
   if (req.mode === 'navigate') {
-    e.respondWith(fetch(req).then((res) => {
-      const copy = res.clone();
-      caches.open(CACHE).then((c) => c.put(req, copy)).catch(() => {});
+    // v37: الكاش الأول (فتح فوري) + تحديث في الخلفية
+    const update = fetch(req).then((res) => {
+      if (res && res.ok) caches.open(CACHE).then((c) => c.put(req, res.clone())).catch(() => {});
       return res;
-    }).catch(() => caches.match(req).then((r) => r || caches.match('./index.html'))));
+    });
+    e.waitUntil(update.catch(() => {}));
+    e.respondWith(caches.open(CACHE).then((c) => c.match(req, { ignoreSearch: true })).then((hit) => {
+      if (hit) return hit;
+      return update.catch(() => caches.match('./index.html'));
+    }));
     return;
   }
   e.respondWith(caches.match(req).then((hit) => {
