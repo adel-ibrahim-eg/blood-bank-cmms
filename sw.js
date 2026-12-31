@@ -1,5 +1,5 @@
 /* CMMS service worker — shell cached, data always from the network, new deploy never stuck */
-const BUILD = 'v43-2026-12-31';
+const BUILD = 'v47-2026-12-31';
 const CACHE = 'cmms-' + BUILD;
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png'];
 
@@ -32,8 +32,11 @@ self.addEventListener('fetch', (e) => {
   e.respondWith(caches.match(req).then((hit) => {
     if (hit) return hit;
     return fetch(req).then((res) => {
-      const copy = res.clone();
-      caches.open(CACHE).then((c) => c.put(req, copy)).catch(() => {});
+      // v45: ما نكاشش إلا الردود الناجحة (404/500 ما تتخزنش)
+      if (res && res.ok) {
+        const copy = res.clone();
+        caches.open(CACHE).then((c) => c.put(req, copy)).catch(() => {});
+      }
       return res;
     });
   }));
