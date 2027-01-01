@@ -1,5 +1,5 @@
 /* CMMS service worker — shell cached, data always from the network, new deploy never stuck */
-const BUILD = 'v47-2026-12-31';
+const BUILD = 'v48-2027-01-01';
 const CACHE = 'cmms-' + BUILD;
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png'];
 

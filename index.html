@@ -6553,7 +6553,9 @@ INVENTORY_SEED.forEach(function (d) {
           });
           deletes.forEach(function (id) { window.__audit('device_delete', id, {}, ''); });
         } else if (name === 'tempLogs') {
-          upserts.forEach(function (row) { window.__audit('temp_reading', row.device_id || row.id, { temp: (row.data || {}).temp, shift: (row.data || {}).shift }, row.dept); });
+          // v48: قراءات الحرارة مالهاش أحداث إشعارات (مش بتدخل طابور notify_events خالص).
+          // المزامنة والتخزين والعرض زي ما هم — اللي اتشال هو الحدث/الإشعار بس.
+          void upserts;
         } else if (name === 'workOrders') {
           upserts.forEach(function (row) { window.__audit('work_order', row.id, { device: row.device_id, status: (row.data || {}).status }, row.dept); });
         } else if (name === 'trainings') {
@@ -7879,21 +7881,8 @@ window.v34Delete = async function (id) {
           out.push({ kind: 'جهاز حرج واقف', level: 'high', dev: d, when: '', note: d.status || '' });
         }
       });
-      normalizeTempSlots();
-      const tIso = todayISO();
-      const elapsedNow = tempSlotsElapsedToday();
-      (coldChainDevices() || []).filter(function (d) { return !isDecom(d); }).forEach(function (d) {
-        const slotMap = tempSlotsForDay(d.id, tIso);
-        const miss = elapsedNow.filter(function (sl) { return !slotMap[sl]; });
-        if (miss.length) {
-          out.push({ kind: 'فترات حرارة ناقصة', level: miss.length >= 2 ? 'high' : 'mid', dev: d, when: tIso,
-            note: 'ناقص ' + miss.length + ' من ' + elapsedNow.length + ' — ' + miss.map(function (sl) { return tempSlotLabel(sl); }).join(' / ') });
-        }
-        const last = lastReadingFor(d.id);
-        if (!last) { out.push({ kind: 'مفيش قراءة حرارة', level: 'mid', dev: d, when: '', note: 'مفيش أي قراءة مسجلة' }); return; }
-        const r = tempRangeFor(d);
-        if (!tempInRange(Number(last.temp), r)) out.push({ kind: 'حرارة خارج المدى', level: 'high', dev: d, when: last.date + ' ' + last.shift, note: last.temp + ' (المدى ' + r.min + ' / ' + r.max + ')' });
-      });
+      // v48: تنبيهات الحرارة (فترات ناقصة / مفيش قراءة / خارج المدى) اتشالت من قائمة التنبيهات.
+      // القراءات والمواعيد والجداول زي ما هي — بس مفيش تنبيه بيتولد منها.
       return out;
     }
 
@@ -8572,8 +8561,9 @@ window.v34Delete = async function (id) {
       renderTemp();
       const dev = (state.devices || []).find(d => d.id === deviceId);
       const r = dev ? tempRangeFor(dev) : { min: 2, max: 6 };
-      if (!tempInRange(temp, r)) showToast('تحذير: الدرجة خارج المدى المسموح', 'error');
-      else showToast('تم تسجيل القراءة');
+      // v48: تنبيه «خارج المدى» متوقف — القراءة بتتسجل وبتظهر عادي في الجدول
+      void tempInRange(temp, r);
+      showToast('تم تسجيل القراءة');
     }
     function deleteTempReading(idx) {
       // v45: الحذف بالـid مش بالـindex (ممكن يتغيّر تحت إيدك من realtime)
